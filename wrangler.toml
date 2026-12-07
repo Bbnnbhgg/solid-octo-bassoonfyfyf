@@ -1,18 +1,25 @@
 name = "autumn-boat-dd1e"  # Name of your Cloudflare Worker
-#Type of Worker (JavaScript)
+main = "worker.ts"
 
 # Cloudflare account information
-account_id = "4806f2425c6560e67d083f843b83dd5d"  # Replace with your actual Cloudflare account ID
-workers_dev = true  # Set to true to deploy to workers.dev (default behavior)
-compatibility_date = "2024-12-02"  # Current date
+account_id = "4806f2425c6560e67d083f843b83dd5d"
+workers_dev = true
+compatibility_date = "2024-12-02"
 
 # KV Namespace binding
 kv_namespaces = [
-  { binding = "MY_KV_NAMESPACE", id = "2fc1c9cc83b64bd29f30be0ab34599a4" }  # Replace with your actual KV namespace ID
+  { binding = "MY_KV_NAMESPACE", id = "2fc1c9cc83b64bd29f30be0ab34599a4" }
 ]
+
+# Static assets for the Rice Pieces Pack (installer, userscript, bookmarklets, boards & sprites)
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
 
 # Optional: If using a custom domain for production
 [env.production]
-name = "autumn-boat-dd1e-prod"  # Name for the production environment (optional)
-route = "https://your-domain.com/*"  # Custom domain for the production environment (optional)
-zone_id = "your-zone-id"  # Cloudflare Zone ID for the domain (optional)
+name = "autumn-boat-dd1e-prod"
+route = "https://your-domain.com/*"
+zone_id = "your-zone-id"
