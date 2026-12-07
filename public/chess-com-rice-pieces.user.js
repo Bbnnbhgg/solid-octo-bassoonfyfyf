@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chess.com Rice Pieces — World Rice Championship 2026 (Animated Exact Match)
 // @namespace    https://www.chess.com/
-// @version      2.1.0
+// @version      2.1.1
 // @description  Exact-match World Rice Championship 2026 rice-grain piece set, soft warm wood board & 60fps per-grain flying/tumbling animation for Chess.com (Live, Daily, Puzzles, Analysis, Game Review). Grains launch one-by-one & tumble in a wave (including 52-grain King swarms, simultaneous castling waves & bury/burst captures). Zero-lag stylesheet-only injection, open Shadow DOM support, drag-safe observer.
 // @match        https://www.chess.com/*
 // @run-at       document-start
@@ -275,23 +275,48 @@ wc-chess-board svg.coordinates text.coordinate-dark, chess-board svg.coordinates
 
   function ensureOverlay() {
     if (overlayCanvas && overlayCanvas.isConnected) return overlayCanvas;
-    const parent = document.body || document.documentElement;
+    const parent = document.documentElement || document.body;
     if (!parent) return null;
     const cv = document.createElement('canvas');
     cv.setAttribute('data-rice-pieces-overlay', '1');
-    cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000;display:block;';
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;max-width:none;max-height:none;transform:none;pointer-events:none;z-index:2147483000;display:none;';
     parent.appendChild(cv);
     overlayCanvas = cv; overlayCtx = cv.getContext('2d');
     return cv;
   }
 
-  function syncOverlaySize() {
-    const cv = ensureOverlay(); if (!cv) return 1;
+  function hideOverlay() {
+    if (overlayCtx && overlayCanvas) overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+    if (overlayCanvas) overlayCanvas.style.display = 'none';
+  }
+
+  // Fit overlay canvas tightly to active board(s) and calibrate directly against
+  // cv.getBoundingClientRect() — eliminates mobile 100vh/address-bar vertical stretch
+  // and any ancestor transform / visualViewport offset to 0.0 px.
+  function syncOverlayToRect(minL, minT, maxR, maxB) {
+    const cv = ensureOverlay(); if (!cv) return null;
+    const wantL = Math.floor(minL), wantT = Math.floor(minT);
+    const wantW = Math.max(1, Math.ceil(maxR - wantL));
+    const wantH = Math.max(1, Math.ceil(maxB - wantT));
+    cv.style.display = 'block';
+    cv.style.left = wantL + 'px';
+    cv.style.top = wantT + 'px';
+    cv.style.width = wantW + 'px';
+    cv.style.height = wantH + 'px';
+    let ovRect = cv.getBoundingClientRect();
+    const errL = ovRect.left - wantL, errT = ovRect.top - wantT;
+    if (Math.abs(errL) > 0.5 || Math.abs(errT) > 0.5) {
+      cv.style.left = (wantL - errL) + 'px';
+      cv.style.top = (wantT - errT) + 'px';
+      ovRect = cv.getBoundingClientRect();
+    }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const tw = Math.max(1, Math.round(window.innerWidth * dpr));
-    const th = Math.max(1, Math.round(window.innerHeight * dpr));
+    const rw = Math.max(1, ovRect.width || wantW);
+    const rh = Math.max(1, ovRect.height || wantH);
+    const tw = Math.max(1, Math.round(rw * dpr));
+    const th = Math.max(1, Math.round(rh * dpr));
     if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
-    return dpr;
+    return { left: ovRect.left, top: ovRect.top, w: rw, h: rh, sx: tw / rw, sy: th / rh };
   }
 
   function updateHideStyle() {
@@ -318,7 +343,7 @@ wc-chess-board svg.coordinates text.coordinate-dark, chess-board svg.coordinates
         const now = performance.now();
         for (let i = activeFlights.length - 1; i >= 0; i--) if (activeFlights[i].endAt <= now) activeFlights.splice(i, 1);
         updateHideStyle();
-        if (!activeFlights.length && overlayCtx && overlayCanvas) overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+        if (!activeFlights.length) hideOverlay();
       }, Math.max(60, Math.round(maxEnd - performance.now() + 90)));
     }
   }
@@ -409,29 +434,44 @@ wc-chess-board svg.coordinates text.coordinate-dark, chess-board svg.coordinates
     if (!rafId) rafId = window.requestAnimationFrame(renderFlights);
   }
 
-  function renderFlights(now) {
+  function renderFlights() {
     rafId = 0;
-    if (!activeFlights.length) {
-      if (overlayCtx && overlayCanvas) overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
-      return;
-    }
-    const dpr = syncOverlaySize(), ctx = overlayCtx;
-    if (!ctx) { activeFlights.length = 0; updateHideStyle(); return; }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
+    const now = performance.now();
     let removedAny = false;
+    let minL = Infinity, minT = Infinity, maxR = -Infinity, maxB = -Infinity;
+    const live = [];
     for (let fi = activeFlights.length - 1; fi >= 0; fi--) {
       const fl = activeFlights[fi];
       if (!fl.boardEl.isConnected || now >= fl.endAt) { activeFlights.splice(fi, 1); removedAny = true; continue; }
       const rect = fl.boardEl.getBoundingClientRect();
-      if (rect.width < 60) { activeFlights.splice(fi, 1); removedAny = true; continue; }
-      const sq = rect.width / 8, sxBmp = (sq * 0.250) / 50, syBmp = (sq * 0.088) / 18;
-      const el = now - fl.startAt, overall = Math.min(1, el / Math.max(1, fl.totalDur));
+      if (rect.width < 60 || rect.height < 60) { activeFlights.splice(fi, 1); removedAny = true; continue; }
+      const pad = Math.max(rect.width, rect.height) * 0.055;
+      if (rect.left - pad < minL) minL = rect.left - pad;
+      if (rect.top - pad < minT) minT = rect.top - pad;
+      if (rect.right + pad > maxR) maxR = rect.right + pad;
+      if (rect.bottom + pad > maxB) maxB = rect.bottom + pad;
+      live.push({ fl, rect });
+    }
+    if (!live.length) {
+      if (removedAny) updateHideStyle();
+      hideOverlay();
+      return;
+    }
+    const ov = syncOverlayToRect(minL, minT, maxR, maxB), ctx = overlayCtx;
+    if (!ov || !ctx) { activeFlights.length = 0; updateHideStyle(); hideOverlay(); return; }
+    ctx.setTransform(ov.sx, 0, 0, ov.sy, 0, 0);
+    ctx.clearRect(0, 0, ov.w, ov.h);
+
+    for (let li = live.length - 1; li >= 0; li--) {
+      const fl = live[li].fl, rect = live[li].rect;
+      const ox = rect.left - ov.left, oy = rect.top - ov.top;
+      const sqX = rect.width / 8, sqY = rect.height / 8, sq = (sqX + sqY) * 0.5;
+      const sxBmp = (sq * 0.250) / 50, syBmp = (sq * 0.088) / 18;
+      const el = Math.max(0, now - fl.startAt), overall = Math.min(1, el / Math.max(1, fl.totalDur));
 
       ctx.save();
       ctx.beginPath();
-      ctx.rect(rect.left - sq * 0.35, rect.top - sq * 0.35, rect.width + sq * 0.7, rect.height + sq * 0.7);
+      ctx.rect(ox - sqX * 0.35, oy - sqY * 0.35, rect.width + sqX * 0.7, rect.height + sqY * 0.7);
       ctx.clip();
 
       if (fl.capGrains.length) {
@@ -441,7 +481,7 @@ wc-chess-board svg.coordinates text.coordinate-dark, chess-board svg.coordinates
           ctx.globalAlpha = 1 - bt * bt;
           for (let i = 0; i < fl.capGrains.length; i++) {
             const cg = fl.capGrains[i], dw = 64 * sxBmp * cg.lf, dh = 30 * syBmp * cg.wf;
-            ctx.save(); ctx.translate(rect.left + (cg.x + cg.vx * be) * sq, rect.top + (cg.y + cg.vy * be) * sq);
+            ctx.save(); ctx.translate(ox + (cg.x + cg.vx * be) * sqX, oy + (cg.y + cg.vy * be) * sqY);
             ctx.rotate((cg.a0 + cg.spin * be) * 0.01745329);
             ctx.drawImage(grainBitmaps[cg.st], -dw * 0.5, -dh * 0.5, dw, dh); ctx.restore();
           }
@@ -451,7 +491,7 @@ wc-chess-board svg.coordinates text.coordinate-dark, chess-board svg.coordinates
             ctx.globalAlpha = fade;
             for (let i = 0; i < fl.capGrains.length; i++) {
               const cg = fl.capGrains[i], dw = 64 * sxBmp * cg.lf, dh = 30 * syBmp * cg.wf;
-              ctx.save(); ctx.translate(rect.left + cg.x * sq, rect.top + cg.y * sq);
+              ctx.save(); ctx.translate(ox + cg.x * sqX, oy + cg.y * sqY);
               ctx.rotate(cg.a0 * 0.01745329);
               ctx.drawImage(grainBitmaps[cg.st], -dw * 0.5, -dh * 0.5, dw, dh); ctx.restore();
             }
@@ -472,7 +512,7 @@ wc-chess-board svg.coordinates text.coordinate-dark, chess-board svg.coordinates
           y = g.sy + (g.ty - g.sy) * e + fl.py * g.drift * arc;
           deg = g.a0 + g.spinTotal * e;
         }
-        const sc = 1 + g.lift * arc, gx = rect.left + x * sq, gy = rect.top + y * sq, rad = deg * 0.01745329;
+        const sc = 1 + g.lift * arc, gx = ox + x * sqX, gy = oy + y * sqY, rad = deg * 0.01745329;
         const dw = 64 * sxBmp * g.lf * sc, dh = 30 * syBmp * g.wf * sc;
         ctx.save(); ctx.translate(gx + (0.010 + 0.042 * arc) * sq, gy + (0.015 + 0.056 * arc) * sq); ctx.rotate(rad);
         ctx.drawImage(shadowBitmap, -dw * 0.5, -dh * 0.5, dw, dh); ctx.restore();
@@ -483,7 +523,7 @@ wc-chess-board svg.coordinates text.coordinate-dark, chess-board svg.coordinates
     }
     if (removedAny) updateHideStyle();
     if (activeFlights.length) rafId = window.requestAnimationFrame(renderFlights);
-    else ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    else hideOverlay();
   }
 
   function parsePieceEl(el) {

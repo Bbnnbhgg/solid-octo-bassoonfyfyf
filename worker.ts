@@ -63,7 +63,7 @@ export default {
 
       const manifest = {
         name: "World Rice Championship 2026 — Chess.com Rice Pieces Pack",
-        version: "2.1.0",
+        version: "2.1.1",
         installer: `${origin}/`,
         installerHtml: `${origin}/rice-pieces-installer.html`,
         userscript: `${origin}/chess-com-rice-pieces.user.js`,
