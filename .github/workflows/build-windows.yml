@@ -1,0 +1,51 @@
+name: Build ZeroScript Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Sync Revamped UI & Build ZeroScript.exe
+        working-directory: native
+        run: |
+          node build-original-ui.mjs
+          cargo build --release
+          Copy-Item "target\release\zeroscript.exe" "..\ZeroScript.exe" -Force
+      - name: Package Auto-Update Zip
+        run: |
+          $stage = "release_stage"
+          if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          foreach ($f in @("ZeroScript.exe", "config.json", "LICENSE", "README.md", "app.py", "bridge.py", "blender_mcp.py", "asset_vault.py", "launch_studio_mcp.py", "skills_manager.py", "macos_extras.py", "Start_ZeroScript_Python.bat")) {
+            if (Test-Path $f) { Copy-Item $f $stage -Force }
+          }
+          foreach ($d in @("app_ui", "skills", "game_assets", "zeroscript-extension", "luau_modules", "intelligence_data", "ui_icons", "zeroscript_kit")) {
+            if (Test-Path $d) { Copy-Item $d $stage -Recurse -Force }
+          }
+          Compress-Archive -Path "$stage\*" -DestinationPath "ZeroScript-Windows-Update.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeroScript-Windows
+          path: |
+            ZeroScript.exe
+            ZeroScript-Windows-Update.zip
+      - name: Attach Auto-Update Assets to GitHub Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" ZeroScript.exe ZeroScript-Windows-Update.zip --clobber

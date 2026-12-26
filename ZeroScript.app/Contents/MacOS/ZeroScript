@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -u
+
+APP_MACOS_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_BUNDLE="$(cd "$APP_MACOS_DIR/../.." && pwd)"
+ROOT_DIR="$(cd "$APP_BUNDLE/.." && pwd)"
+
+if [ ! -f "$ROOT_DIR/app.py" ] && [ -f "$APP_BUNDLE/Contents/Resources/app.py" ]; then
+  ROOT_DIR="$APP_BUNDLE/Contents/Resources"
+fi
+
+if [ ! -f "$ROOT_DIR/app.py" ]; then
+  osascript -e 'display dialog "ZeroScript files (app.py) were not found next to ZeroScript.app. Keep ZeroScript.app inside the extracted ZeroScript-Free folder." buttons {"OK"} default button "OK" with title "ZeroScript" with icon stop' >/dev/null 2>&1 || true
+  exit 1
+fi
+
+cd "$ROOT_DIR" || exit 1
+mkdir -p logs 2>/dev/null || true
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:/Library/Frameworks/Python.framework/Versions/Current/bin:$PATH"
+
+PY=""
+for cand in python3 python; do
+  if command -v "$cand" >/dev/null 2>&1 && "$cand" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' >/dev/null 2>&1; then
+    PY="$cand"
+    break
+  fi
+done
+
+if [ -z "$PY" ]; then
+  osascript -e 'display dialog "Python 3.9 or newer is required to run ZeroScript.app on macOS. Install Python from python.org or Homebrew (brew install python)." buttons {"OK"} default button "OK" with title "ZeroScript" with icon caution' >/dev/null 2>&1 || true
+  exit 1
+fi
+
+if ! "$PY" -c "import websockets" >/dev/null 2>&1; then
+  "$PY" -m pip install --user websockets >/dev/null 2>&1 || "$PY" -m pip install --user --break-system-packages websockets >/dev/null 2>&1 || true
+fi
+
+if ! "$PY" -c "import websockets" >/dev/null 2>&1; then
+  osascript -e 'display dialog "Could not install Python websockets package. Run: python3 -m pip install --user websockets" buttons {"OK"} default button "OK" with title "ZeroScript" with icon stop' >/dev/null 2>&1 || true
+  exit 1
+fi
+
+# Clean up any leftover standalone bridge holding 17613 if app.py is not already alive
+if command -v lsof >/dev/null 2>&1; then
+  if ! "$PY" -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:17614/api/status', timeout=1)" >/dev/null 2>&1; then
+    OLD_PID="$(lsof -ti "tcp:17613" -s TCP:LISTEN 2>/dev/null | head -n1)"
+    [ -n "${OLD_PID:-}" ] && kill -TERM "$OLD_PID" 2>/dev/null || true
+    sleep 0.4
+  fi
+fi
+
+exec "$PY" "$ROOT_DIR/app.py" >>"$ROOT_DIR/logs/app_error.log" 2>&1

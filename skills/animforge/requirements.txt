@@ -1,0 +1,6 @@
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+imageio-ffmpeg==0.8.2
+zstandard==0.26.0

@@ -1,0 +1,112 @@
+{
+  "name": "roblox-3d-asset-modeling-engineer",
+  "version": "1.0.0",
+  "description": "Agent Skill for professional 3D asset modeling and Roblox asset pipeline engineering.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2060,
+      "sha256": "4b87665ad67c231e7280f82c98de725ebd28e5d75e34a834d7fab3ddb35d54ec"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 10696,
+      "sha256": "4b96ed382bc06234149ac2470182f0495b77d6d31dca06fb70091ccd402bb90b"
+    },
+    {
+      "path": "assets/README.md",
+      "bytes": 770,
+      "sha256": "ed2bd43640759bde0e6548ed7703d708fa582b9377efbb201713792a50e1d760"
+    },
+    {
+      "path": "examples/battleship-turret-modeling.md",
+      "bytes": 1584,
+      "sha256": "fb53d07c1e51c8ea3ce863ca5ac0ac11dd897501ff3b02a993abdf863bcbe378"
+    },
+    {
+      "path": "examples/mecha-component-modeling.md",
+      "bytes": 1177,
+      "sha256": "597fc5195538242bcff8f8b3e97e63c22c80fcf79dc04ce7fa688202e5ab7823"
+    },
+    {
+      "path": "examples/mechanical-weapon-modeling.md",
+      "bytes": 1165,
+      "sha256": "1ecccaad6211beb5e96d3ce3068fc8376c741a9858265375409a24eed7ec1116"
+    },
+    {
+      "path": "examples/optimized-roblox-prop.md",
+      "bytes": 1248,
+      "sha256": "7e34804d2b4eb60688a66c351d0d0c11156b9b896af44278cd5a09214887fe77"
+    },
+    {
+      "path": "examples/vehicle-asset-pipeline.md",
+      "bytes": 1164,
+      "sha256": "424e85a7fcd7fd1d9631476296b2f48feaf53c80b00a803ca8365fa9cd58720c"
+    },
+    {
+      "path": "references/asset-quality-assurance.md",
+      "bytes": 2373,
+      "sha256": "af56ea4faeb0b8ee107fbebde817ce3c49ba022528161d5ff494603fef62300e"
+    },
+    {
+      "path": "references/blender-modeling-workflow.md",
+      "bytes": 3796,
+      "sha256": "a1e1b2011e447b1b96a1a507136f5aa0d4cbd534cbe9e9c533696a2787a94809"
+    },
+    {
+      "path": "references/collision-and-rendering.md",
+      "bytes": 1692,
+      "sha256": "65d9ea6da75c81b6eeff3edadadcacba4c69ffcf424039bff91d5b35268571d6"
+    },
+    {
+      "path": "references/hard-surface-modeling.md",
+      "bytes": 2665,
+      "sha256": "bcb98fb7158852af028dfd11d34a99d7e23ad9db4fb72c48a10eb56905a6c766"
+    },
+    {
+      "path": "references/mechanical-asset-design.md",
+      "bytes": 1977,
+      "sha256": "a248348444bd5b73ba6cb7795cb9424e142913f26ebef9697ffea6101ec7f3aa"
+    },
+    {
+      "path": "references/mesh-optimization.md",
+      "bytes": 2213,
+      "sha256": "d0079da232f25cc9901f8080e5e48b52b29dadaa73b326f40325be146734ed06"
+    },
+    {
+      "path": "references/modular-asset-construction.md",
+      "bytes": 1375,
+      "sha256": "392b0c055195a8a9f9fb2519152fb00118d38da9b13a6b61121862adbdf6f57a"
+    },
+    {
+      "path": "references/naval-vehicle-and-mecha-modeling.md",
+      "bytes": 2371,
+      "sha256": "d3ba1a3a09707e2a929ec8ed8b2c3a151bd29f71983e7a29c1281b7768044589"
+    },
+    {
+      "path": "references/organic-modeling.md",
+      "bytes": 1394,
+      "sha256": "93627cac63d95bd0beb9ceba5fd026cfd0ff6b59f08b09d7ba2ffc0ed248b7f1"
+    },
+    {
+      "path": "references/pbr-materials-and-surfaceappearance.md",
+      "bytes": 2535,
+      "sha256": "13c09af134e347fcea83d611861d8af998b0aef5d6b1c5baceb23c0618bd5acb"
+    },
+    {
+      "path": "references/roblox-asset-import-pipeline.md",
+      "bytes": 2960,
+      "sha256": "b3d9429b219b6dc1a402d334555ff84d8da1cb14096b02cd2690ee6eea5f2eeb"
+    },
+    {
+      "path": "references/topology-and-retopology.md",
+      "bytes": 2281,
+      "sha256": "566e084c7a59d266d333b4d1d323a74f6552f7601a067419abe1fe424017fc49"
+    },
+    {
+      "path": "references/uv-mapping-and-texturing.md",
+      "bytes": 2601,
+      "sha256": "3ade05b532064058a6567abfb501b844d8ca36297ea1521cdc62b8926033df04"
+    }
+  ]
+}

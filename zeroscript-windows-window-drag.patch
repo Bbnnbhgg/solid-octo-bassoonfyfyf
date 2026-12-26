@@ -1,0 +1,65 @@
+diff --git a/app_ui/app.js b/app_ui/app.js
+index 07c793e..96293df 100644
+--- a/app_ui/app.js
++++ b/app_ui/app.js
+@@ -125,15 +125,9 @@
+       $("#win-controls").classList.add("hidden");
+       return;
+     }
+-    const drag = (e) => {
+-      if (e.button !== 0 || e.target.closest("button, input")) return;
+-      tauriInvoke("window_control", { action: "start_drag" }).catch(() => {});
+-    };
+-    $("#tb-drag-brand").addEventListener("mousedown", drag);
+-    $("#tb-drag-spacer").addEventListener("mousedown", drag);
+-    $("#tb-drag-spacer").addEventListener("dblclick", () => {
+-      tauriInvoke("window_control", { action: "toggle_maximize" }).catch(() => {});
+-    });
++    // Tauri handles title-bar dragging and double-click maximize through the
++    // data-tauri-drag-region attributes in index.html. Do not also start a
++    // drag through IPC here, or Windows WebView2 can receive duplicate requests.
+     $("#win-min").addEventListener("click", () => tauriInvoke("window_control", { action: "minimize" }).catch(() => {}));
+     $("#win-max").addEventListener("click", () => tauriInvoke("window_control", { action: "toggle_maximize" }).catch(() => {}));
+     $("#win-close").addEventListener("click", () => tauriInvoke("window_control", { action: "close" }).catch(() => {}));
+diff --git a/app_ui/index.html b/app_ui/index.html
+index f76bd42..bd6a499 100644
+--- a/app_ui/index.html
++++ b/app_ui/index.html
+@@ -13,21 +13,21 @@
+     <div class="xmas-frost-edge" aria-hidden="true"></div>
+     <!-- ── Ultra-Slim Top Bar (36px) ─────────────────────────────────── -->
+     <header class="titlebar" id="titlebar">
+-      <div class="tb-left" id="tb-drag-brand">
++      <div class="tb-left" id="tb-drag-brand" data-tauri-drag-region>
+         <button class="tb-icon" id="btn-toggle-rail" type="button" title="Toggle sidebar">
+           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+         </button>
+-        <span class="tb-logo">
++        <span class="tb-logo" data-tauri-drag-region>
+           <svg viewBox="170 270 930 730" width="15" height="12" fill="currentColor" aria-hidden="true">
+             <path fill-rule="evenodd" d="M256 298L701 298L682 329L1065 582L946 761L709 600L663 666L746 722L783 679L932 782L798 974L586 832L217 832L474 408L199 408ZM665 358L528 577L637 649L701 556L937 717L1021 590ZM511 602L425 739L509 739L790 930L888 789L788 720L751 764Z"/>
+           </svg>
+         </span>
+-        <span class="tb-name">ZeroScript</span>
++        <span class="tb-name" data-tauri-drag-region>ZeroScript</span>
+       </div>
+ 
+       <div class="tb-tabs" id="tb-tabs"></div>
+ 
+-      <div class="tb-drag-spacer" id="tb-drag-spacer"></div>
++      <div class="tb-drag-spacer" id="tb-drag-spacer" data-tauri-drag-region></div>
+ 
+       <div class="tb-right">
+         <button class="tb-update hidden" id="btn-tb-update" type="button" title="Install latest ZeroScript update">
+diff --git a/native/capabilities/default.json b/native/capabilities/default.json
+index f0c7e5f..31073d7 100644
+--- a/native/capabilities/default.json
++++ b/native/capabilities/default.json
+@@ -6,6 +6,7 @@
+   "webviews": ["ui"],
+   "permissions": [
+     "core:default",
++    "core:window:allow-start-dragging",
+     "allow-request",
+     "allow-window-control",
+     "allow-workspace-open",

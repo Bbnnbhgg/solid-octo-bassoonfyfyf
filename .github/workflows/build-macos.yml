@@ -1,0 +1,59 @@
+name: Build ZeroScript macOS App
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --locked
+      - name: Build Universal macOS App & DMG
+        working-directory: native
+        run: |
+          node build-original-ui.mjs
+          cargo tauri build --target universal-apple-darwin --config tauri.macos.conf.json
+      - name: Package macOS Auto-Update Zip
+        run: |
+          STAGE="release_stage_mac"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          if [ -d "native/target/universal-apple-darwin/release/bundle/macos/ZeroScript.app" ]; then
+            cp -R "native/target/universal-apple-darwin/release/bundle/macos/ZeroScript.app" "$STAGE/"
+          fi
+          for f in MacOS_Start.command config.json LICENSE README.md app.py bridge.py blender_mcp.py asset_vault.py launch_studio_mcp.py skills_manager.py macos_extras.py; do
+            [ -f "$f" ] && cp "$f" "$STAGE/"
+          done
+          chmod +x "$STAGE/MacOS_Start.command" 2>/dev/null || true
+          for d in app_ui skills game_assets zeroscript-extension luau_modules intelligence_data ui_icons zeroscript_kit; do
+            [ -d "$d" ] && cp -R "$d" "$STAGE/"
+          done
+          (cd "$STAGE" && zip -r "../ZeroScript-macOS-Update.zip" . -x "*/__pycache__/*" "*.pyc")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeroScript-macOS
+          path: |
+            native/target/universal-apple-darwin/release/bundle/macos/ZeroScript.app
+            native/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            ZeroScript-macOS-Update.zip
+      - name: Attach macOS Assets to GitHub Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" ZeroScript-macOS-Update.zip native/target/universal-apple-darwin/release/bundle/dmg/*.dmg --clobber

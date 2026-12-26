@@ -1,0 +1,52 @@
+{
+ "id": "Example/SwordSlash",
+ "name": "SwordSlash",
+ "type": "combat",
+ "fps": 30,
+ "frames": 40,
+ "loop": false,
+ "priority": "Action",
+ "rigs": [
+  "R6",
+  "R15"
+ ],
+ "prop": "props/Sword.json",
+ "style": "realistic",
+ "tags": [
+  "attack",
+  "slash",
+  "sword"
+ ],
+ "reference": {
+  "video": "example/sword_slash.mp4",
+  "start": 0,
+  "end": 40,
+  "fps": 30
+ },
+ "attributes": {
+  "RefStart": 0,
+  "RefEnd": 40
+ },
+ "note": "The matched poses of example\\sword_slash.mp4 (af match Example/SwordSlash --keys), cleaned up: numbers rounded, both feet planted, the turn shared between body and chest, the top of the wind-up held; for R15 (rig) bent elbows, wrists and knees.",
+ "keys": [
+  {"f": 0, "name": "ready", "tags": ["key"], "pose": {"hips": [0, -0.1, 0], "body": [6, 3, 0], "chest": [6, 2, 0], "head": [-10, 0, 0], "arms": {"R": {"dir": [24.0, -49.5], "front": [37.7, 39.7], "space": "chest"}, "L": {"dir": [22, -58], "space": "chest"}}, "feet": {"L": {"at": [-0.85, -0.2], "yaw": -2}, "R": {"at": [0.87, 0.2], "yaw": 0}}, "free_root": "y"}},
+  {"f": 5, "name": "ready held", "tags": ["key", "hold"], "like": "f:0"},
+  {"f": 10, "name": "arm passes the horizontal", "tags": ["key"], "pose": {"hips": [0, -0.11, 0.06], "body": [8, -1, 0], "chest": [9, -2, 0], "head": [-16, 2, 0], "arms": {"R": {"dir": [38.4, 39.1], "front": [-164.3, 48.7], "space": "chest"}, "L": {"dir": [14, -44], "space": "chest"}}, "feet": {"L": {"lock": true}, "R": {"lock": true}}, "free_root": "y"}},
+  {"f": 14, "name": "top of the wind-up", "tags": ["key", "hold"], "pose": {"hips": [0, -0.12, 0.12], "body": [10, -5, 0], "chest": [11, -5, 0], "head": [-19, 3, 0], "arms": {"R": {"dir": [-173.0, 51.6], "front": [-143.7, -34.7], "space": "chest"}, "L": {"dir": [6, -26], "space": "chest"}}, "feet": {"L": {"lock": true}, "R": {"lock": true}}, "free_root": "y"}},
+  {"f": 17, "name": "top held", "tags": ["windup", "hold"], "like": "f:14"},
+  {"f": 19, "name": "chest first, arm still up", "tags": ["key"], "pose": {"hips": [0, -0.22, 0], "body": [0, 4, 0], "chest": [-2, 3, 0], "head": [2, -3, 0], "arms": {"R": {"dir": [97.0, 67.5], "front": [-149.5, 9.4], "space": "chest"}, "L": {"dir": [60, -80], "space": "chest"}}, "feet": {"L": {"lock": true}, "R": {"lock": true}}, "free_root": "y"}},
+  {"f": 21, "name": "hit", "tags": ["hit"], "pose": {"hips": [0, -0.24, -0.5], "body": [-9, 10, 0], "chest": [-10, 6, 0], "head": [17, -8, 0], "arms": {"R": {"dir": [27.3, -33.0], "front": [54.5, 53.9], "space": "chest"}, "L": {"dir": [165, -58], "space": "chest"}}, "feet": {"L": {"lock": true}, "R": {"lock": true, "on": "toe", "pitch": -4}}, "free_root": "y"}},
+  {"f": 24, "name": "follow-through", "tags": ["key"], "pose": {"hips": [0, -0.26, -0.58], "body": [-11, 12, 0], "chest": [-12, 7, 0], "head": [21, -8, 0], "arms": {"R": {"dir": [35.5, -58.0], "front": [39.0, 32.0], "space": "chest"}, "L": {"dir": [168, -48], "space": "chest"}}, "feet": {"L": {"lock": true}, "R": {"lock": true, "on": "toe", "pitch": -5}}, "free_root": "y"}},
+  {"f": 29, "name": "rest", "tags": ["key"], "pose": {"hips": [0, -0.24, -0.52], "body": [-10, 10, 0], "chest": [-11, 6, 0], "head": [19, -7, 0], "arms": {"R": {"dir": [37.3, -60.0], "front": [40.9, 30.0], "space": "chest"}, "L": {"dir": [165, -58], "space": "chest"}}, "feet": {"L": {"lock": true}, "R": {"lock": true, "on": "toe", "pitch": -5}}, "free_root": "y"}},
+  {"f": 40, "name": "ready again", "tags": ["key"], "like": "f:0", "pose": {"feet": {"L": {"lock": true}, "R": {"lock": true}}}}
+ ],
+ "rig": {"R15": {"keys": {
+  "0": {"hips": [0, -0.1, 0], "arms": {"R": {"dir": [29.8, -51.9], "front": [36.6, 37.9], "space": "chest", "ext": 0.96, "elbow": [140, -20], "wrist": [-3, 0]}, "L": {"ext": 0.92, "elbow": [150, -30]}}, "feet": {"L": {"at": [-0.62, -0.34], "yaw": 0}, "R": {"at": [0.62, 0.36], "yaw": 10}}},
+  "10": {"hips": [0, -0.1, 0.06], "arms": {"R": {"dir": [35.8, 39.6], "front": [-158.2, 49.5], "space": "chest", "ext": 0.94}, "L": {"ext": 0.94, "elbow": [120, -50]}}},
+  "14": {"hips": [0, -0.1, 0.12], "arms": {"R": {"dir": [-168.1, 56.9], "front": [-148.4, -31.6], "space": "chest", "ext": 0.94, "wrist": [12, 0]}, "L": {"ext": 0.94, "elbow": [120, -50]}}},
+  "19": {"hips": [0, -0.17, -0.1], "body": [1, 4, 0], "chest": [-1, 2, 0], "head": [0, -3, 0], "arms": {"R": {"dir": [75, 69], "front": [-152, 13.6], "space": "chest", "ext": 0.95, "wrist": [0, 0]}, "L": {"ext": 0.88, "elbow": [150, -30]}}, "feet": {"R": {"lock": true, "on": "toe", "pitch": -8}}},
+  "21": {"hips": [0, -0.2, -0.55], "arms": {"R": {"dir": [27.3, -33.0], "front": [54.5, 53.9], "space": "chest", "ext": 0.99, "elbow": [165, -45], "wrist": [0, 0]}, "L": {"ext": 0.94, "elbow": [150, -30], "wrist": [10, 0], "dir": [160, -68]}}, "feet": {"R": {"lock": true, "on": "toe", "pitch": -17}}},
+  "24": {"hips": [0, -0.21, -0.59], "arms": {"R": {"dir": [31.2, -55.9], "front": [38.2, 33.9], "space": "chest", "ext": 0.99, "elbow": [165, -45], "wrist": [-2, 0]}, "L": {"ext": 0.92, "elbow": [150, -30], "wrist": [14, 0], "dir": [162, -62]}}, "feet": {"R": {"lock": true, "on": "toe", "pitch": -19}}},
+  "29": {"hips": [0, -0.2, -0.57], "arms": {"R": {"dir": [30.8, -57.9], "front": [38.0, 31.9], "space": "chest", "ext": 0.99, "elbow": [165, -45], "wrist": [0, 0]}, "L": {"ext": 0.91, "elbow": [150, -30], "wrist": [10, 0], "dir": [160, -68]}}, "feet": {"R": {"lock": true, "on": "toe", "pitch": -17}}}
+ }}}
+}

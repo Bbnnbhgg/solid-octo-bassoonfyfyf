@@ -1,0 +1,27 @@
+name: Build Patched ZeroScript Windows EXE
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build ZeroScript.exe
+        working-directory: native
+        run: |
+          node build-original-ui.mjs
+          cargo build --release --locked
+          Copy-Item "target\release\zeroscript.exe" "..\ZeroScript.exe" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeroScript-Windows-Patched
+          path: ZeroScript.exe

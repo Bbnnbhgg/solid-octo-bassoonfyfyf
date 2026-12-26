@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-workspace-reinject"
+description = "Enables the workspace_reinject command without any pre-configured scope."
+commands.allow = ["workspace_reinject"]
+
+[[permission]]
+identifier = "deny-workspace-reinject"
+description = "Denies the workspace_reinject command without any pre-configured scope."
+commands.deny = ["workspace_reinject"]

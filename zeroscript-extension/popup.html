@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root { color-scheme: dark; --bg: #16161a; --text: #e8e8ec; --muted: #b1b1bc; --accent: #a3b1ff; --edge: #383940; --control: #29292e; --hover: #37373f; }
+    * { box-sizing: border-box; }
+    body { width: 278px; margin: 0; font: 12px/1.4 "Segoe UI",sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { padding: 15px; }
+    h1 { font-size: 15px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    .ver { font-size: 10px; font-weight: 500; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #848e93; }
+    .dot.on { background: #65f5a5; box-shadow: 0 0 0 3px #61fca31a; }
+    .dot.warn { background: #fbbf24; }
+    .row { color: var(--muted); margin: 3px 0; }
+    #state { color: var(--text); font-weight: 600; }
+    #servers { white-space: pre-line; font: 11px/1.4 Consolas,monospace; overflow-wrap: anywhere; }
+    .theme-field { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--edge); padding: 12px 0 6px; margin-top: 12px; }
+    button, select { border: 1px solid var(--edge); background: var(--control); border-radius: 8px; font: inherit; cursor: pointer; padding: 7px; color: var(--text); }
+    button { width: 100%; margin-top: 6px; }
+    select { flex: 1; min-width: 0; }
+    button:hover,select:hover { background: var(--hover); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #zs-theme-error { color: #ffbb9f; }
+    .kofi { color: var(--muted); background: transparent; border-color: transparent; }
+    code { color: var(--text); }
+    .foot { margin-top: 8px; font-size: 11px; }
+
+    /* Doomsday: a local key-art plate with a narrow, moving light pass. */
+    .title-art { display: none; }
+    :root:not([data-zs-theme="classic"]) {
+      --bg: radial-gradient(ellipse 92% 42% at 92% 0%,#18413488,transparent),
+            radial-gradient(ellipse 85% 53% at 0% 100%,#0e302480,transparent),
+            linear-gradient(138deg,#162022,#0a1112 56%,#080e0e);
+      --text: #ebf7f1; --muted: #acbfb9; --accent: #64fda5;
+      --edge: #3b544e; --control: #152321; --hover: #1c3a30;
+    }
+    :root[data-zs-theme="doomsday"] body { background-repeat: no-repeat; background-color: #080e0e; }
+    :root[data-zs-theme="doomsday"] h1 {
+      position: relative; isolation: isolate; overflow: hidden;
+      height: 84px; margin: -15px -15px 13px; padding: 18px 15px;
+      gap: 7px; align-items: baseline; font-size: 14px; line-height: 1.2;
+      background:
+        linear-gradient(90deg,#081011 20%,#081011df 37%,#08101173 55%,transparent 68%),
+        linear-gradient(0deg,#071111a6,transparent 48%),
+        url("ui/doomsday-mini.webp") 54px 15% / auto 100% no-repeat,
+        radial-gradient(ellipse at 75% 18%,#365e4d,#081011);
+      text-shadow: 0 1px 3px #000;
+    }
+    :root[data-zs-theme="doomsday"] h1::before,
+    :root[data-zs-theme="doomsday"] h1::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    }
+    :root[data-zs-theme="doomsday"] h1::before {
+      background: radial-gradient(ellipse 34% 100% at 66% 106%,#3dff938a,transparent),
+                  radial-gradient(ellipse 13% 68% at 87% 0%,#e8fff866,transparent);
+      opacity: .57;
+    }
+    :root[data-zs-theme="doomsday"] h1::after {
+      top: auto; height: 1px;
+      background: linear-gradient(100deg,#22443f 4%,#cdeae0 22%,#3f6d59 48%,#6cfdae 74%,#103e3099);
+    }
+    :root[data-zs-theme="doomsday"] :is(.workspace,.dot) { display: none; }
+    :root[data-zs-theme="doomsday"] .title-art {
+      display: block; position: absolute; left: 14px; bottom: 18px;
+      font: italic 900 21px/1.1 "Segoe UI Black","Segoe UI",sans-serif;
+      letter-spacing: .8px; color: #a4ffcb; text-transform: uppercase; text-shadow: none;
+    }
+    @media (forced-colors: none) {
+      :root[data-zs-theme="doomsday"] .title-art {
+        background: linear-gradient(#f7fffd 15%,#c9e6d6 42%,#97c4ac 48%,#d0ffdc 53%,#59f996 88%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+    }
+    :root[data-zs-theme="doomsday"] .status-line {
+      display: flex; align-items: center; gap: 8px; margin: 0 0 5px;
+    }
+    :root[data-zs-theme="doomsday"] #state { margin: 0; }
+    :root[data-zs-theme="doomsday"] .status-line::before {
+      content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #9aa8ad;
+    }
+    :root[data-zs-theme="doomsday"] h1:has(.dot.warn) + .status-line::before { background: #ffc460; }
+    :root[data-zs-theme="doomsday"] h1:has(.dot.on) + .status-line::before {
+      content: "LIVE"; width: auto; height: auto; padding: 3px 6px;
+      font: 800 9px/1.2 "Segoe UI",sans-serif; letter-spacing: 1.2px; color: #092619;
+      background: linear-gradient(120deg,#d4ffe3,#68fba8 66%,#53d992);
+      box-shadow: inset 0 1px #fff8,0 0 12px #44ff9533; border-radius: 4px;
+    }
+    :root[data-zs-theme="doomsday"] #servers {
+      max-height: 66px; overflow-y: auto; scrollbar-width: thin; color: #b4d2c7;
+    }
+    :root[data-zs-theme="doomsday"] :is(.ghost,select) {
+      background: linear-gradient(165deg,#c6ffea0e,transparent 45%),var(--control);
+      box-shadow: inset 0 1px #fff1,0 2px 5px #0002;
+    }
+    :root[data-zs-theme="doomsday"] #reconnect {
+      background-color: #123627; color: #b4fcd3; border-color: #408561; font-weight: 600;
+    }
+    :root[data-zs-theme="doomsday"] :is(.ghost,select,#reconnect):enabled:hover {
+      border-color: #6fc297; background-color: var(--hover); color: #ecfff3;
+    }
+    :root[data-zs-theme="doomsday"] .kofi:hover { color: var(--accent); }
+    :root[data-zs-theme="doomsday"] :disabled { cursor: progress; opacity: .7; }
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      :root[data-zs-theme="doomsday"] h1::before {
+        animation: zs-popup-storm 6s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes zs-popup-storm {
+      from { opacity: .31; transform: translateX(-4%); }
+      to   { opacity: .86; transform: translateX(4%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1><span id="dot" class="dot"></span> ZeroScript <span id="ver" class="ver"></span> <span class="workspace" style="font-size:9px;opacity:.6">Workspace</span><span class="title-art" aria-hidden="true">Doomsday</span></h1>
+    <div class="status-line"><div class="row" id="state" role="status">Bridge: …</div></div>
+    <div class="row" id="tools"></div>
+    <div class="row" id="servers"></div>
+    <label class="theme-field" for="zs-theme">Theme
+      <select id="zs-theme" disabled>
+        <option value="doomsday">Avengers: Doomsday</option>
+        <option value="classic">Classic</option>
+      </select>
+    </label>
+    <div hidden role="status" id="zs-theme-error">Could not save the theme. Try again.</div>
+    <button class="ghost" id="reconnect">↻ Reconnect bridge</button>
+    <button class="ghost" id="restart">⟳ Restart Roblox server</button>
+    <button class="ghost" id="settings">⚙ Settings</button>
+    <button class="kofi" id="kofi">♥ Tip the developer on Ko-fi</button>
+    <div class="row foot">
+      Launch <code>ZeroScript.exe</code> and open <b>Roblox Studio</b>, then go to any supported AI.
+    </div>
+  </div>
+  <script src="ui/theme.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

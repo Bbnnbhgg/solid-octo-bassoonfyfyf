@@ -1,0 +1,23 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Local-only capability for the ZeroScript main UI webview",
+  "local": true,
+  "webviews": ["ui"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "allow-request",
+    "allow-window-control",
+    "allow-workspace-open",
+    "allow-workspace-bounds",
+    "allow-workspace-hide-all",
+    "allow-workspace-reload",
+    "allow-workspace-navigate",
+    "allow-workspace-reinject",
+    "allow-workspace-close",
+    "allow-workspace-list",
+    "allow-provider-bridge",
+    "allow-provider-storage"
+  ]
+}

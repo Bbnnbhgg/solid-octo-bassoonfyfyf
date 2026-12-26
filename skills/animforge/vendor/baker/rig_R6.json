@@ -1,0 +1,318 @@
+{
+ "rig": "R6",
+ "source": "Roblox Studio 2026-12-20, Players:CreateHumanoidModelFromDescription with BodyTypeScale = 0 and ProportionScale = 0 (classic block dummy)",
+ "hipHeight": 0,
+ "rootHeight": 3.0,
+ "jointClass": "Motor6D",
+ "parts": [
+  {
+   "name": "HumanoidRootPart",
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Torso",
+   "size": [
+    2,
+    2,
+    1
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Head",
+   "size": [
+    2,
+    1,
+    1
+   ],
+   "pos": [
+    0.0,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "name": "Left Arm",
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    -1.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Right Arm",
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    1.5,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Left Leg",
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    -0.5,
+    -2.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Right Leg",
+   "size": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    0.5,
+    -2.0,
+    0.0
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "RootJoint",
+   "part0": "HumanoidRootPart",
+   "part1": "Torso",
+   "c0": [
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "c1": [
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "Neck",
+   "part0": "Torso",
+   "part1": "Head",
+   "c0": [
+    0,
+    1,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "c1": [
+    0,
+    -0.5,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "Left Shoulder",
+   "part0": "Torso",
+   "part1": "Left Arm",
+   "c0": [
+    -1,
+    0.5,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "c1": [
+    0.5,
+    0.5,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Right Shoulder",
+   "part0": "Torso",
+   "part1": "Right Arm",
+   "c0": [
+    1,
+    0.5,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "c1": [
+    -0.5,
+    0.5,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Left Hip",
+   "part0": "Torso",
+   "part1": "Left Leg",
+   "c0": [
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "c1": [
+    -0.5,
+    1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Right Hip",
+   "part0": "Torso",
+   "part1": "Right Leg",
+   "c0": [
+    1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "c1": [
+    0.5,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    0
+   ]
+  }
+ ],
+ "grips": {
+  "Right": {
+   "part": "Right Arm",
+   "pos": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "Left": {
+   "part": "Left Arm",
+   "pos": [
+    0,
+    -1,
+    0
+   ]
+  }
+ }
+}

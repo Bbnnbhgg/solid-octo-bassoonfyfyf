@@ -1,0 +1,3 @@
+/* Leave room above the landing composer and after the final message. */
+html:has(#zs-bar.zs-bar-outside) .chat-main:not(.has-messages) .landing-title-group { margin-bottom: 78px !important; }
+html:has(#zs-bar.zs-bar-outside) .chat-main.has-messages #convo { padding-bottom: calc(var(--compose-h, 60px) + 88px) !important; }

@@ -1,0 +1,368 @@
+{
+ "name": "DualGuns",
+ "joints": [
+  {
+   "name": "Handle",
+   "part0": {
+    "R6": "Right Arm",
+    "R15": "RightHand"
+   },
+   "part1": "Handle",
+   "c0": {
+    "R6": [
+     0,
+     -1,
+     0
+    ],
+    "R15": [
+     0,
+     -0.149955,
+     0
+    ]
+   },
+   "c1": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "HandleL",
+   "part0": {
+    "R6": "Left Arm",
+    "R15": "LeftHand"
+   },
+   "part1": "HandleL",
+   "c0": {
+    "R6": [
+     0,
+     -1,
+     0
+    ],
+    "R15": [
+     0,
+     -0.149955,
+     0
+    ]
+   },
+   "c1": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "Handle",
+   "size": [
+    0.24,
+    0.34,
+    0.74
+   ],
+   "color": [
+    62,
+    66,
+    78
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "with": "Handle"
+  },
+  {
+   "name": "Slide",
+   "size": [
+    0.26,
+    1.35,
+    0.3
+   ],
+   "color": [
+    196,
+    202,
+    212
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "cf": [
+    0.0,
+    -0.42,
+    -0.42,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "with": "Handle"
+  },
+  {
+   "name": "Frame",
+   "size": [
+    0.22,
+    1.15,
+    0.18
+   ],
+   "color": [
+    62,
+    66,
+    78
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "cf": [
+    0.0,
+    -0.36,
+    -0.2,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "with": "Handle"
+  },
+  {
+   "name": "Muzzle",
+   "size": [
+    0.14,
+    0.16,
+    0.16
+   ],
+   "color": [
+    30,
+    30,
+    34
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "cf": [
+    0.0,
+    -1.14,
+    -0.44,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "with": "Handle"
+  },
+  {
+   "name": "Sight",
+   "size": [
+    0.06,
+    0.1,
+    0.08
+   ],
+   "color": [
+    214,
+    172,
+    76
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "cf": [
+    0.0,
+    -1.0,
+    -0.6,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "with": "Handle"
+  },
+  {
+   "name": "HandleL",
+   "size": [
+    0.24,
+    0.34,
+    0.74
+   ],
+   "color": [
+    62,
+    66,
+    78
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "with": "HandleL"
+  },
+  {
+   "name": "SlideL",
+   "size": [
+    0.26,
+    1.35,
+    0.3
+   ],
+   "color": [
+    196,
+    202,
+    212
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "cf": [
+    0.0,
+    -0.42,
+    -0.42,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "with": "HandleL"
+  },
+  {
+   "name": "FrameL",
+   "size": [
+    0.22,
+    1.15,
+    0.18
+   ],
+   "color": [
+    62,
+    66,
+    78
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "cf": [
+    0.0,
+    -0.36,
+    -0.2,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "with": "HandleL"
+  },
+  {
+   "name": "MuzzleL",
+   "size": [
+    0.14,
+    0.16,
+    0.16
+   ],
+   "color": [
+    30,
+    30,
+    34
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "cf": [
+    0.0,
+    -1.14,
+    -0.44,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "with": "HandleL"
+  },
+  {
+   "name": "SightL",
+   "size": [
+    0.06,
+    0.1,
+    0.08
+   ],
+   "color": [
+    214,
+    172,
+    76
+   ],
+   "material": "Metal",
+   "shape": "Block",
+   "cf": [
+    0.0,
+    -1.0,
+    -0.6,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "with": "HandleL"
+  }
+ ],
+ "tool": {
+  "kind": "ranged",
+  "head": [
+   0,
+   -1.14,
+   -0.44
+  ],
+  "tips": {
+   "muzzle": [
+    0,
+    -1.14,
+    -0.44
+   ]
+  },
+  "butt": [
+   0,
+   0.17,
+   0.37
+  ],
+  "shaft": [
+   0,
+   -1,
+   0
+  ],
+  "plane_normal": [
+   1,
+   0,
+   0
+  ],
+  "edge": null,
+  "part": "Handle",
+  "grip_parts": [
+   "Slide",
+   "Frame",
+   "SlideL",
+   "FrameL"
+  ],
+  "cuts": false
+ }
+}

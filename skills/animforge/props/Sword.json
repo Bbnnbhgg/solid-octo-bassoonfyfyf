@@ -1,0 +1,12 @@
+{
+ "name": "Sword",
+ "joints": [{"name": "Handle", "part0": {"R6": "Right Arm", "R15": "RightHand"}, "part1": "Handle", "c0": {"R6": [0, -1, 0], "R15": [0, -0.149955, 0]}, "c1": [0, 0, 0]}],
+ "parts": [
+  {"name": "Handle", "size": [0.2, 0.26, 1.0], "color": [92, 62, 40], "material": "Wood"},
+  {"name": "Pommel", "size": [0.3, 0.34, 0.2], "color": [212, 170, 70], "material": "SmoothPlastic", "cf": [0, 0, 0.6], "with": "Handle"},
+  {"name": "Guard", "size": [0.26, 0.86, 0.14], "color": [212, 170, 70], "material": "SmoothPlastic", "cf": [0, 0, -0.64], "with": "Handle"},
+  {"name": "Blade", "size": [0.1, 0.42, 2.6], "color": [196, 206, 220], "material": "SmoothPlastic", "cf": [0, 0, -1.96], "with": "Handle"},
+  {"name": "Tip", "size": [0.1, 0.24, 0.4], "color": [196, 206, 220], "material": "SmoothPlastic", "cf": [0, 0, -3.46], "with": "Handle"}
+ ],
+ "tool": {"part": "Handle", "kind": "slash", "head": [0, 0, -2.6], "tips": {"T": [0, 0, -3.66]}, "butt": [0, 0, 0.7], "shaft": [0, 0, -1], "plane_normal": [1, 0, 0], "edge": null}
+}

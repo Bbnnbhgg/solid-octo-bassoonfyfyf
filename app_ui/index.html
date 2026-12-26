@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian" data-accent="indigo">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZeroScript Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="app-frame">
+    <div class="xmas-lights" id="xmas-lights" aria-hidden="true"></div>
+    <div class="xmas-frost-edge" aria-hidden="true"></div>
+    <!-- ── Ultra-Slim Top Bar (36px) ─────────────────────────────────── -->
+    <header class="titlebar" id="titlebar">
+      <div class="tb-left" id="tb-drag-brand" data-tauri-drag-region>
+        <button class="tb-icon" id="btn-toggle-rail" type="button" title="Toggle sidebar">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+        <span class="tb-logo" data-tauri-drag-region>
+          <svg viewBox="170 270 930 730" width="15" height="12" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M256 298L701 298L682 329L1065 582L946 761L709 600L663 666L746 722L783 679L932 782L798 974L586 832L217 832L474 408L199 408ZM665 358L528 577L637 649L701 556L937 717L1021 590ZM511 602L425 739L509 739L790 930L888 789L788 720L751 764Z"/>
+          </svg>
+        </span>
+        <span class="tb-name" data-tauri-drag-region>ZeroScript</span>
+      </div>
+
+      <div class="tb-tabs" id="tb-tabs"></div>
+
+      <div class="tb-drag-spacer" id="tb-drag-spacer" data-tauri-drag-region></div>
+
+      <div class="tb-right">
+        <button class="tb-update hidden" id="btn-tb-update" type="button" title="Install latest ZeroScript update">
+          <span class="status-dot on"></span>
+          <span id="tb-update-txt">Update</span>
+        </button>
+
+        <button class="tb-status" id="header-pill" type="button" title="Click to refresh Roblox Studio & Bridge">
+          <span class="status-dot" id="header-dot"></span>
+          <span id="header-pill-txt">Connecting…</span>
+        </button>
+
+        <button class="tb-icon xmas-toggle-btn" id="btn-xmas-toggle" type="button" title="Toggle Christmas Theme">🎄</button>
+
+        <button class="tb-icon" id="btn-open-tutorial" type="button" title="Open Welcome Tutorial">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+
+        <button class="tb-icon" id="btn-open-palette" type="button" title="Quick Jump (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button class="tb-icon danger" id="btn-tb-shutdown" type="button" title="Shut down ZeroScript completely">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        </button>
+
+        <div class="win-controls" id="win-controls">
+          <button class="win-btn" id="win-min" type="button" title="Minimize" aria-label="Minimize">
+            <svg viewBox="0 0 12 12" width="10" height="10"><rect x="1.5" y="5.5" width="9" height="1.1" fill="currentColor"/></svg>
+          </button>
+          <button class="win-btn" id="win-max" type="button" title="Maximize" aria-label="Maximize">
+            <svg viewBox="0 0 12 12" width="10" height="10"><rect x="2" y="2" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+          <button class="win-btn win-close" id="win-close" type="button" title="Close" aria-label="Close">
+            <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.2 2.2 9.8 9.8M9.8 2.2 2.2 9.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Body: Minimalist Sidebar + Main Canvas ────────────────────── -->
+    <div class="app-body">
+      <aside class="rail" id="sidebar">
+        <!-- Top SESSIONS / STUDIO segmented tabs -->
+        <div class="rail-seg">
+          <button class="rail-seg-btn active" id="seg-sessions" type="button">SESSIONS</button>
+          <button class="rail-seg-btn" id="seg-studio" type="button">STUDIO</button>
+        </div>
+
+        <nav class="rail-nav" id="side-nav">
+          <button class="rail-item active" data-view="chat" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="rail-label">Studio Chat</span>
+            <kbd class="rail-kbd">Ctrl N</kbd>
+          </button>
+          <button class="rail-item" data-view="skills" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="rail-label">Capabilities</span>
+            <span class="rail-badge" id="nav-skills-badge">0</span>
+          </button>
+          <button class="rail-item" data-view="workspace" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span class="rail-label">Web Providers</span>
+            <span class="rail-badge" id="nav-providers-badge">18</span>
+          </button>
+          <button class="rail-item" data-view="swarm" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M12 8.5L7.5 14.8M12 8.5L16.5 14.8M8.5 17h7"/></svg>
+            <span class="rail-label">Unlimited Agents</span>
+            <span class="rail-badge" id="nav-swarm-badge">∞</span>
+          </button>
+          <button class="rail-item" data-view="toolkit" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="rail-label">Studio Tools</span>
+          </button>
+          <button class="rail-item" data-view="blender-live" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span class="rail-label">Live 3D Build</span>
+            <span class="rail-badge" id="nav-live3d-badge">3D</span>
+          </button>
+          <button class="rail-item" data-view="vault" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <span class="rail-label">Asset Vault</span>
+            <span class="rail-badge" id="nav-vault-badge">505</span>
+          </button>
+          <button class="rail-item" data-view="tokens" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>
+            <span class="rail-label">Token Usage</span>
+            <span class="rail-badge" id="nav-tokens-badge">0%</span>
+          </button>
+          <button class="rail-item" data-view="activity" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span class="rail-label">Commands</span>
+            <span class="rail-badge" id="nav-activity-badge">0</span>
+          </button>
+          <button class="rail-item" data-view="audiolab" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h2l2.5-6 3 12 3-9 2.5 5 2-2h3"/></svg>
+            <span class="rail-label">AudioLab</span>
+          </button>
+          <button class="rail-item" data-view="connections" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5l5 5"/></svg>
+            <span class="rail-label">MCP &amp; Health</span>
+          </button>
+        </nav>
+
+        <!-- Search sessions box -->
+        <div class="rail-search-wrap">
+          <div class="rail-search">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="session-search" placeholder="Search sessions..." />
+          </div>
+        </div>
+
+        <!-- Pinned & Active Sessions list -->
+        <div class="rail-sessions">
+          <div class="rail-sec-title">PINNED</div>
+          <div class="rail-sec-hint" id="pinned-sessions-list">Shift-click a provider to pin</div>
+
+          <div class="rail-sec-title" style="margin-top:12px;">SESSIONS</div>
+          <div class="session-list" id="sidebar-sessions-list"></div>
+        </div>
+
+        <!-- Compact bottom icon toolbar (just like reference image) -->
+        <div class="rail-footer">
+          <div class="rail-foot-left">
+            <button class="rail-ico" data-view="home" type="button" title="Overview">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+            </button>
+            <button class="rail-ico" id="btn-foot-new" type="button" title="New AI Provider">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="rail-ico" id="btn-foot-refresh" type="button" title="Refresh Studio Status">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+          <div class="rail-foot-right">
+            <button class="rail-ico" data-view="chat" type="button" title="Direct API Chat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="rail-ico" data-view="settings" type="button" title="Settings & Themes">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .7.41 1.33 1.05 1.6.15.06.31.1.48.1H21a2 2 0 1 1 0 4h-.09c-.7 0-1.33.41-1.51 1Z"/></svg>
+            </button>
+            <button class="rail-ico" id="btn-account-open" type="button" title="Google Account / Profile">
+              <span class="avatar-chip" id="rail-avatar-chip">G</span>
+            </button>
+            <button class="rail-ico danger" id="btn-quit-app" type="button" title="Shut Down ZeroScript">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Main Stage ──────────────────────────────────────────────── -->
+      <main class="stage">
+        <!-- VIEW 1: IN-APP AI WORKSPACE (Providers + Live Embedded AI) -->
+        <section class="view view-workspace" id="view-workspace">
+          <div class="ws-launcher" id="ws-launcher">
+            <div class="ws-center-head">
+              <div class="ws-hero-top">
+                <h1 class="h1">Select an AI Provider</h1>
+                <p class="sub">Every provider runs directly inside ZeroScript with your Roblox Studio MCP bridge auto-connected.</p>
+              </div>
+              <div class="ws-filter-bar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="prov-search" placeholder="Search 17 web providers + Swarm (DeepSeek, Claude, ChatGPT, Gemini...)" />
+                </div>
+                <div class="pill-group" id="prov-filters">
+                  <button class="pill active" data-cat="all" type="button">All (17 + Swarm)</button>
+                  <button class="pill" data-cat="Swarm" type="button">Unlimited Agents</button>
+                  <button class="pill" data-cat="Coding" type="button">Coding</button>
+                  <button class="pill" data-cat="Vision" type="button">Vision</button>
+                  <button class="pill" data-cat="Fast" type="button">Fast</button>
+                  <button class="pill" data-cat="Multi-model" type="button">Multi-model</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="provider-grid" id="provider-grid"></div>
+
+            <!-- Reference-style Floating Task Composer Bar -->
+            <div class="floating-composer-wrap">
+              <div class="floating-composer">
+                <input class="fc-input" id="fc-task-input" type="text" placeholder="Give ZeroScript a task — press Enter to launch your selected AI..." />
+                <div class="fc-bar">
+                  <div class="fc-left">
+                    <button class="fc-mini" id="fc-btn-icons" type="button" title="UI Icons (983)">Icons</button>
+                    <button class="fc-mini" id="fc-btn-blender" type="button" title="Built-in Blender 3D">Blender 3D</button>
+                  </div>
+                  <div class="fc-right">
+                    <span class="fc-mode">Full Access</span>
+                    <div class="reason-anchor">
+                      <div class="reason-popover hidden" id="reason-popover" role="dialog" aria-label="Reasoning effort">
+                        <div class="rp-level" id="rp-level-title">Medium</div>
+                        <button class="rp-model" id="rp-model-btn" type="button"><span id="rp-model-name">DeepSeek</span> &rsaquo;</button>
+                        <div class="rp-track" id="rp-track">
+                          <div class="rp-fill" id="rp-fill"></div>
+                          <div class="rp-dots">
+                            <span class="rp-dot" data-ridx="0" title="Instant"></span>
+                            <span class="rp-dot" data-ridx="1" title="Low"></span>
+                            <span class="rp-dot" data-ridx="2" title="Medium"></span>
+                            <span class="rp-dot" data-ridx="3" title="High"></span>
+                            <span class="rp-dot" data-ridx="4" title="Max"></span>
+                          </div>
+                          <div class="rp-thumb" id="rp-thumb"></div>
+                        </div>
+                      </div>
+                      <button class="fc-reason-pill" id="btn-reason-pill" type="button" title="Click to adjust Reasoning Effort">
+                        <span id="fc-reason-pill-txt">DeepSeek Medium</span>
+                      </button>
+                    </div>
+                    <select class="fc-select" id="fc-provider-pick" title="Choose AI provider"></select>
+                    <button class="fc-send" id="fc-send-btn" type="button" title="Launch AI session">↑</button>
+                  </div>
+                </div>
+              </div>
+              <div class="fc-meta">
+                <span id="fc-context-meta">160 skills · 983 UI icons · Studio MCP</span>
+                <button class="fc-link" id="fc-btn-api-chat" type="button">Switch to Direct API Chat</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Embedded Webview Mode -->
+          <div class="ws-browser hidden" id="ws-browser">
+            <div class="ws-toolbar">
+              <div class="ws-tb-left">
+                <span class="ws-active-icon" id="ws-active-icon"></span>
+                <span class="ws-active-name" id="ws-active-name">AI Provider</span>
+                <span class="ws-injected-pill">Studio MCP Linked</span>
+              </div>
+              <div class="ws-tb-actions">
+                <button class="tb-icon-btn" id="ws-btn-reload" type="button">Reload</button>
+                <button class="tb-icon-btn" id="ws-btn-newchat" type="button">New Chat</button>
+                <button class="tb-icon-btn" id="ws-btn-reinject" type="button">Re-inject Bar</button>
+                <button class="tb-icon-btn" id="ws-btn-external" type="button">External ↗</button>
+                <button class="tb-icon-btn accent" id="ws-btn-picker" type="button">+ Providers</button>
+                <button class="tb-icon-btn danger" id="ws-btn-close" type="button">Close</button>
+              </div>
+            </div>
+            <div class="ws-viewport" id="ai-viewport">
+              <div class="ws-viewport-placeholder">
+                <div class="spinner"></div>
+                <span>Connecting embedded AI workspace…</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 1B: UNLIMITED AI AGENTS (SWARM ORCHESTRATOR) -->
+        <section class="view scroll-view" id="view-swarm">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">UNLIMITED MULTI-AGENT SWARM</div>
+              <h1 class="h1">Spawn Unlimited AI Agents</h1>
+              <p class="sub">Run as many parallel Roblox Studio AI agents as you want — each with its own dedicated tab, role, reasoning level, and shared Studio MCP bridge.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn" id="btn-swarm-spawn-team" type="button">Spawn 3-Agent Starter Team</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <h2>Spawn Custom Agent (No Limit)</h2>
+                <span class="rail-badge" id="swarm-active-count">0 active</span>
+              </div>
+              <div class="form-grid">
+                <label>Agent Name / Role<input class="input" id="swarm-agent-name" placeholder="e.g. Combat Scripter, Shop UI Designer" /></label>
+                <label>AI Engine
+                  <select class="select" id="swarm-engine-pick" style="width:100%;"></select>
+                </label>
+                <label>Reasoning Level
+                  <select class="select" id="swarm-reasoning-pick" style="width:100%;">
+                    <option value="instant">Instant (Fastest)</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high" selected>High</option>
+                    <option value="max">Max (Deepest)</option>
+                  </select>
+                </label>
+                <label>Specialty Preset
+                  <select class="select" id="swarm-role-preset" style="width:100%;">
+                    <option value="Game Architect">Game Architect &amp; Planner</option>
+                    <option value="Luau Scripter">Luau Systems &amp; Combat Scripter</option>
+                    <option value="UI & Icons Designer">UI &amp; 983 Icons Designer</option>
+                    <option value="Blender 3D Builder">Blender 3D Asset &amp; Map Builder</option>
+                    <option value="VFX & Audio Artist">VFX, Lighting &amp; AudioLab Artist</option>
+                    <option value="QA & Bug Auditor">QA, Security &amp; Bug Auditor</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field-label" style="margin-top:10px;">Agent Task Brief (optional — auto-copied on launch)</label>
+              <textarea class="textarea" id="swarm-agent-brief" rows="2" placeholder="e.g. Build the server-authoritative sword combat system in ServerScriptService/Combat..."></textarea>
+              <div class="row-end">
+                <button class="btn primary" id="btn-swarm-spawn" type="button">+ Spawn AI Agent</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Active Swarm Agents</h2>
+                <button class="btn small danger" id="btn-swarm-close-all" type="button">Close All Agents</button>
+              </div>
+              <div class="activity-list" id="swarm-agent-list">
+                <div class="muted">No swarm agents running yet. Spawn one on the left or click "Spawn 3-Agent Starter Team".</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: OVERVIEW -->
+        <section class="view scroll-view" id="view-home">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">COMMAND CENTER</div>
+              <h1 class="h1">ZeroScript Studio Overview</h1>
+            </div>
+            <div class="head-actions">
+              <button class="btn" id="btn-refresh-overview" type="button">Refresh</button>
+              <button class="btn" id="btn-restart-mcp" type="button">Restart MCP</button>
+              <button class="btn primary" id="btn-go-workspace" type="button">Open Providers →</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">ROBLOX STUDIO</div>
+              <div class="kpi-val" id="kpi-studio">Checking…</div>
+              <div class="kpi-sub" id="kpi-studio-sub">Enable Studio as MCP Server</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">MCP TOOLS</div>
+              <div class="kpi-val" id="kpi-tools">0</div>
+              <div class="kpi-sub" id="kpi-servers-sub">0 servers online</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">ACTIVE SKILLS</div>
+              <div class="kpi-val" id="kpi-skills">0</div>
+              <div class="kpi-sub">Playbooks synced to all AIs</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">TOOL CALLS</div>
+              <div class="kpi-val" id="kpi-calls">0</div>
+              <div class="kpi-sub">Session executions</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <h2>Quick Launch In-App</h2>
+                <button class="link-btn" id="btn-see-all-ai" type="button">All 17 AIs →</button>
+              </div>
+              <div class="quick-ai-list" id="overview-ai-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Roblox Studio Setup</h2>
+                <button class="link-btn" id="btn-open-ext-folder" type="button">Extension Folder</button>
+              </div>
+              <ol class="setup-steps">
+                <li>Open <strong>Roblox Studio</strong> and load any Place.</li>
+                <li>Click <strong>Assistant AI → ⋯ → Manage MCP Servers → Enable Studio as MCP Server</strong>.</li>
+                <li>Pick any AI under <strong>Providers</strong> and click <strong>▶︎ Start Roblox agent</strong>.</li>
+              </ol>
+              <div class="quick-links">
+                <button class="btn small primary" id="btn-overview-tutorial" type="button">Tutorial</button>
+                <button class="btn small" data-ext-url="https://github.com/developsfrosty-byte/ZeroScript-Free" type="button">GitHub</button>
+                <button class="btn small" data-ext-url="https://discord.gg/D5G2HAzX8z" type="button">Discord</button>
+                <button class="btn small" data-ext-url="https://youtu.be/kPKiZLZ9_Ps" type="button">Video Guide</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Recent Studio Activity</h2>
+              <button class="link-btn" id="btn-view-all-activity" type="button">View all →</button>
+            </div>
+            <div class="activity-mini" id="overview-activity"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: NATIVE IN-APP CHAT (DEFAULT — Astro-style, Zero Browser!) -->
+        <section class="view active chat-view" id="view-chat">
+          <div class="card hidden" id="chat-config-panel" style="margin:12px auto 0;max-width:780px;width:calc(100% - 32px);max-height:70vh;overflow-y:auto;">
+            <div class="card-head">
+              <h2>Your AI API Keys &amp; Custom Providers</h2>
+              <button class="btn small" id="btn-chat-close-cfg" type="button">Close</button>
+            </div>
+            <p class="muted" style="margin:0 0 8px;">Add your own key (saved locally only on this PC) — full Roblox Studio &amp; Blender MCP tools work automatically.</p>
+            <div class="api-preset-row" id="api-preset-row">
+              <button class="api-preset-pill" data-api-preset="openai" type="button">OpenAI</button>
+              <button class="api-preset-pill" data-api-preset="anthropic" type="button">Claude</button>
+              <button class="api-preset-pill" data-api-preset="gemini" type="button">Gemini</button>
+              <button class="api-preset-pill" data-api-preset="deepseek" type="button">DeepSeek</button>
+              <button class="api-preset-pill" data-api-preset="openrouter" type="button">OpenRouter</button>
+              <button class="api-preset-pill" data-api-preset="groq" type="button">Groq</button>
+              <button class="api-preset-pill" data-api-preset="xai" type="button">xAI Grok</button>
+              <button class="api-preset-pill" data-api-preset="ollama" type="button">Ollama (Local)</button>
+              <button class="api-preset-pill" data-api-preset="custom" type="button">Custom</button>
+            </div>
+            <input type="hidden" id="cfg-chat-edit-id" value="" />
+            <div class="form-grid">
+              <label>Profile Name<input class="input" id="cfg-chat-name" placeholder="OpenAI / DeepSeek / Groq / Ollama" /></label>
+              <label>Protocol
+                <select class="select" id="cfg-chat-kind" style="width:100%;">
+                  <option value="openai">OpenAI-Compatible</option>
+                  <option value="anthropic">Anthropic (Claude)</option>
+                  <option value="gemini">Google Gemini</option>
+                </select>
+              </label>
+              <label>Base URL<input class="input" id="cfg-chat-url" placeholder="https://api.openai.com/v1" /></label>
+              <label>API Key
+                <div class="api-key-wrap">
+                  <input class="input" id="cfg-chat-key" type="password" placeholder="sk-... (optional for local)" />
+                  <button class="btn small api-key-toggle" id="btn-chat-toggle-key" type="button" title="Show/hide API key">Show</button>
+                </div>
+              </label>
+              <label style="grid-column:1 / -1;">Models (comma-separated)<input class="input" id="cfg-chat-models" placeholder="gpt-4o, deepseek-chat" /></label>
+            </div>
+            <div class="row-end">
+              <button class="btn small" id="btn-chat-fetch-models" type="button">Test &amp; Fetch Models</button>
+              <button class="btn small" id="btn-chat-reset-profile" type="button">New / Clear</button>
+              <button class="btn primary small" id="btn-chat-save-profile" type="button">Save &amp; Use</button>
+            </div>
+            <div class="divider"></div>
+            <div class="field-label">Saved API Profiles</div>
+            <div id="chat-saved-profiles"></div>
+          </div>
+
+          <div class="chat-feed" id="chat-feed">
+            <div class="empty-state">
+              <div style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;">ZeroScript Studio Agent</div>
+              <div>Ask anything to build, edit, or inspect directly in Roblox Studio — 100% inside the app, no browser needed.</div>
+            </div>
+          </div>
+
+          <div class="astro-composer-wrap">
+            <div class="astro-composer" id="astro-composer">
+              <div class="ref-strip hidden" id="chat-ref-strip"></div>
+              <textarea class="fc-textarea" id="chat-input" rows="2" placeholder="Ask anything, / for commands, @ for context..."></textarea>
+              <input type="file" id="chat-file-input" accept="image/*" multiple class="hidden" />
+              <div class="fc-bar">
+                <div class="fc-left">
+                  <button class="fc-attach-icon" id="btn-chat-attach" type="button" title="Attach reference picture(s) for Built-in Blender 3D">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+                  <select class="fc-select fc-mode-pill" id="chat-mode-select" title="Agent mode">
+                    <option value="build">Build</option>
+                    <option value="plan">Plan</option>
+                    <option value="ask">Ask</option>
+                  </select>
+                  <div class="qms-anchor">
+                    <button class="qms-pill" id="btn-quick-model-switch" type="button" title="Tap to switch AI engine or model">
+                      <span class="qms-prov" id="qms-provider">ZeroScript</span>
+                      <span class="qms-sep"></span>
+                      <span class="qms-model" id="qms-model">Free</span>
+                      <span class="qms-caret">▾</span>
+                    </button>
+                    <div class="qms-popover hidden" id="quick-model-popover" role="menu"></div>
+                  </div>
+                  <select class="hidden" id="chat-profile-select" aria-hidden="true"></select>
+                  <select class="hidden" id="chat-model-select" aria-hidden="true"></select>
+                  <button class="composer-token-pill" id="composer-token-pill" type="button" title="Daily token usage — click to open Token Usage tab">
+                    <span class="tok-pill-txt" id="composer-tok-txt">0 / 250k · 0%</span>
+                    <span class="tok-mini-bar"><span class="tok-mini-fill" id="composer-tok-fill"></span></span>
+                    <span class="tok-saver-tag" id="composer-saver-tag">⚡ Saver</span>
+                  </button>
+                </div>
+                <div class="fc-right">
+                  <div class="reason-anchor">
+                    <div class="reason-popover hidden" id="chat-reason-popover" role="dialog">
+                      <div class="rp-level" id="crp-level-title">Medium</div>
+                      <div class="rp-model" id="crp-model-name">ZeroScript Free</div>
+                      <div class="rp-track" id="crp-track">
+                        <div class="rp-fill" id="crp-fill"></div>
+                        <div class="rp-dots">
+                          <span class="rp-dot"></span><span class="rp-dot"></span><span class="rp-dot"></span><span class="rp-dot"></span><span class="rp-dot"></span>
+                        </div>
+                        <div class="rp-thumb" id="crp-thumb"></div>
+                      </div>
+                    </div>
+                    <button class="astro-think-pill rainbow-think" id="btn-chat-think" type="button" title="Adjust reasoning effort">
+                      <span class="think-lbl">Think</span>
+                      <span class="mini-bar"><span class="mini-bar-fill" id="chat-think-fill"></span><span class="mini-bar-thumb" id="chat-think-thumb"></span></span>
+                      <span id="chat-think-lbl">Medium</span>
+                    </button>
+                  </div>
+                  <button class="fc-send coral-send" id="btn-chat-send" type="button" title="Send (Enter)">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="astro-subbar">
+              <div class="inline-row">
+                <span class="astro-brand-chip">Z</span>
+                <span class="muted">ZeroScript.exe</span>
+              </div>
+              <div class="inline-row">
+                <button class="astro-auto-btn" id="btn-blender-mode" type="button" title="Build 3D objects/assets with Built-in Blender 3D MCP">
+                  <span class="status-dot" id="blender-dot"></span>
+                  <span>Blender 3D</span>
+                </button>
+                <button class="astro-auto-btn active" id="btn-full-autonomy" type="button" title="Automatically execute Roblox Studio MCP tools">
+                  <span class="status-dot on" id="auto-dot"></span>
+                  <span>Full Autonomy</span>
+                </button>
+                <button class="rail-ico" id="btn-chat-clear" type="button" title="New chat">↻</button>
+                <button class="astro-auto-btn" id="btn-chat-config" type="button" title="Add or manage your own AI API keys (OpenAI, Claude, Gemini, DeepSeek, OpenRouter, Groq, Ollama)"><span>🔑 API Keys</span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SKILLS (Capabilities) -->
+        <section class="view scroll-view" id="view-skills">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">CAPABILITIES</div>
+              <h1 class="h1">Agent Skills</h1>
+            </div>
+            <div class="head-actions">
+              <button class="btn" id="btn-open-skills-dir" type="button">Open Folder</button>
+              <button class="btn primary" id="btn-new-skill" type="button">+ New Skill</button>
+            </div>
+          </div>
+
+          <div class="ws-filter-bar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="skill-search" placeholder="Search 160 skills by name, category, or keyword..." />
+            </div>
+            <div class="pill-group" id="skill-cats"></div>
+          </div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+        </section>
+
+        <!-- VIEW 5: STUDIO TOOLS (UI Icons, Blender 3D, Auditor, Modules, VFX, Memory) -->
+        <section class="view scroll-view" id="view-toolkit">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">STUDIO TOOLS</div>
+              <h1 class="h1">Icons, Blender 3D &amp; Workbench</h1>
+            </div>
+            <div class="pill-group" id="toolkit-tabs">
+              <button class="pill active" data-tab="icons" type="button">UI Icons (983)</button>
+              <button class="pill" data-tab="blender" type="button">Blender 3D</button>
+              <button class="pill" data-tab="auditor" type="button">Luau Auditor</button>
+              <button class="pill" data-tab="modules" type="button">19 Modules</button>
+              <button class="pill" data-tab="vfx" type="button">VFX</button>
+              <button class="pill" data-tab="memory" type="button">Memory</button>
+            </div>
+          </div>
+
+          <div class="tk-panel active" id="tk-icons">
+            <div class="card">
+              <div class="card-head">
+                <h2>Roblox UI Icon Library &amp; Style Remixer</h2>
+                <button class="btn small" id="btn-open-icons-dir" type="button">Open Icons Folder</button>
+              </div>
+              <div class="ws-filter-bar" style="margin-bottom:12px;">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="icon-search" placeholder="Search 983 icons (coin, gem, sword, pet, pumpkin, key, shop...)" />
+                </div>
+                <div class="pill-group" id="icon-pack-filters">
+                  <button class="pill active" data-pack="all" type="button">All</button>
+                  <button class="pill" data-pack="cartoon" type="button">Cartoon</button>
+                  <button class="pill" data-pack="seasonal" type="button">Seasonal</button>
+                  <button class="pill" data-pack="v14" type="button">V14</button>
+                  <button class="pill" data-pack="basic" type="button">Basic 2.0</button>
+                  <button class="pill" data-pack="tintable" type="button">White Tintable</button>
+                </div>
+              </div>
+              <div class="form-grid" style="margin-bottom:12px;">
+                <label>Target Roblox UI Style
+                  <select class="select" id="icon-style-preset" style="width:100%;">
+                    <option value="Simulator Cartoon">Simulator Cartoon (Glossy + Thick Outline)</option>
+                    <option value="Sci-Fi Neon">Sci-Fi Neon (Glowing Cyan/Indigo HUD)</option>
+                    <option value="Fantasy RPG">Fantasy RPG (Gold Trim + Dark Slate)</option>
+                    <option value="Minimalist Dark">Minimalist Dark (Clean Flat Modern)</option>
+                    <option value="Seasonal Event">Seasonal Event (Festive Badge)</option>
+                  </select>
+                </label>
+                <label>Accent / Tint Color<input class="input" id="icon-tint-color" type="color" value="#38bdf8" /></label>
+              </div>
+              <div class="icon-selected-bar hidden" id="icon-selected-bar">
+                <div class="inline-row">
+                  <div class="icon-preview-box" id="icon-sel-preview"></div>
+                  <div>
+                    <strong id="icon-sel-name">Icon</strong>
+                    <div class="muted" id="icon-sel-meta">Pack · File</div>
+                  </div>
+                </div>
+                <div class="inline-row" style="flex-wrap:wrap;">
+                  <button class="btn primary small" id="btn-icon-copy-prompt" type="button">Copy AI Restyle Prompt</button>
+                  <button class="btn small" id="btn-icon-copy-luau" type="button">Copy Styled Luau</button>
+                </div>
+              </div>
+              <div class="icons-grid" id="icons-grid"></div>
+              <div class="row-end" style="margin-top:12px;">
+                <span class="muted" id="icons-count-lbl" style="margin-right:auto;">Loading icons…</span>
+                <button class="btn small hidden" id="btn-icons-more" type="button">Load More Icons</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tk-panel" id="tk-blender">
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">
+                  <h2>Built-in Blender 3D Engine</h2>
+                  <span class="rail-badge" id="blender-status-badge">Checking…</span>
+                </div>
+                <p class="muted" style="margin-bottom:10px;">
+                  ZeroScript's built-in Python MCP server (<code>blender_mcp.py</code>) auto-detects Blender for headless <code>.blend</code> / <code>.glb</code> / <code>.obj</code> / <code>.fbx</code> builds — and falls back cleanly to a built-in watertight <code>.obj</code> generator when Blender isn't installed yet.
+                </p>
+                <div class="muted" id="blender-detect-detail" style="margin-bottom:10px;font-family:var(--mono);font-size:11px;">Detecting Blender…</div>
+                <label class="field-label">Blender Executable Path (optional override)</label>
+                <div class="inline-row" style="margin-bottom:12px;">
+                  <input class="input" id="blender-path-input" placeholder="Auto-detected (e.g. C:\Program Files\Blender Foundation\Blender 4.2\blender.exe)" />
+                  <button class="btn small" id="btn-blender-save-path" type="button">Save</button>
+                </div>
+                <div class="inline-row" style="flex-wrap:wrap;">
+                  <button class="btn primary" id="btn-blender-install" type="button">Install Built-in Blender 4.2</button>
+                  <button class="btn" id="btn-blender-connect" type="button">Reconnect Blender MCP</button>
+                  <button class="btn" id="btn-blender-open-exports" type="button">Open Exports</button>
+                  <button class="btn danger hidden" id="btn-blender-remove" type="button">Disable MCP</button>
+                </div>
+                <div class="muted" id="blender-install-progress" style="margin-top:8px;font-family:var(--mono);font-size:11px;"></div>
+                <div class="divider"></div>
+                <div class="form-grid">
+                  <label>Asset Preset
+                    <select class="select" id="blender-preset" style="width:100%;">
+                      <option value="crate">Low-Poly Sci-Fi Supply Crate</option>
+                      <option value="wall">Modular Castle Battlement Wall</option>
+                      <option value="sword">Stylized Fantasy Greatsword</option>
+                      <option value="pillar">Architectural Temple Pillar</option>
+                      <option value="turret">Heavy Mech Defense Turret</option>
+                    </select>
+                  </label>
+                  <label>Export Format
+                    <select class="select" id="blender-format" style="width:100%;">
+                      <option value="glb">.glb (glTF Binary)</option>
+                      <option value="obj">.obj (Wavefront / Fallback)</option>
+                      <option value="fbx">.fbx (Autodesk FBX)</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="inline-row" style="margin-top:12px;flex-wrap:wrap;">
+                  <button class="btn primary small" id="btn-blender-generate" type="button">Generate Asset</button>
+                  <button class="btn small" id="btn-blender-open-live" type="button">Watch in Live 3D →</button>
+                  <button class="btn small" id="btn-blender-copy-bpy" type="button">Copy bpy Script</button>
+                  <button class="btn small" id="btn-blender-copy-prompt" type="button">Copy AI Build Prompt</button>
+                </div>
+                <div class="muted" id="blender-gen-result" style="margin-top:8px;font-family:var(--mono);font-size:11px;"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><h2>Blender Python (bpy) Preview</h2><span class="muted">.blend / .glb / .obj / .fbx</span></div>
+                <pre class="code-out tall" id="blender-code"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tk-panel" id="tk-auditor">
+            <div class="card">
+              <div class="card-head">
+                <h2>Static Luau Security &amp; Quality Auditor</h2>
+                <button class="btn primary" id="btn-run-audit" type="button">Run Audit</button>
+              </div>
+              <textarea class="textarea code" id="audit-code" rows="10" placeholder="-- Paste Luau script here to scan for vulnerabilities, leaks, and bugs..."></textarea>
+              <pre class="code-out" id="audit-output">Paste Luau code and click Run Audit.</pre>
+            </div>
+          </div>
+
+          <div class="tk-panel" id="tk-modules">
+            <div class="modules-layout">
+              <div class="modules-list" id="modules-list"></div>
+              <div class="card module-preview">
+                <div class="card-head">
+                  <h2 id="mod-title">Select a Luau Module</h2>
+                  <button class="btn small" id="btn-copy-mod" type="button">Copy Luau</button>
+                </div>
+                <pre class="code-out tall" id="mod-code">Choose any starter module on the left to inspect and copy.</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tk-panel" id="tk-vfx">
+            <div class="card">
+              <div class="card-head">
+                <h2>Universal Roblox VFX Luau Generator</h2>
+                <div class="head-actions">
+                  <button class="btn" id="btn-vfx-copy" type="button">Copy Luau</button>
+                  <button class="btn primary" id="btn-vfx-run" type="button">Run in Studio</button>
+                </div>
+              </div>
+              <div class="form-grid four">
+                <label>Preset
+                  <select class="select" id="vfx-preset">
+                    <option value="slash">Anime Sword Slash</option>
+                    <option value="impact">Ground Slam Impact</option>
+                    <option value="aura">Powerup Aura</option>
+                    <option value="portal">Void Portal Ring</option>
+                    <option value="lightning">Chain Lightning Burst</option>
+                    <option value="heal">Healing Nova</option>
+                  </select>
+                </label>
+                <label>Color<input class="input" id="vfx-color" type="color" value="#6366f1" /></label>
+                <label>Scale<input class="input" id="vfx-scale" type="number" step="0.25" min="0.25" max="10" value="1.5" /></label>
+                <label>Lifetime (s)<input class="input" id="vfx-life" type="number" step="0.25" min="0.5" max="15" value="2.5" /></label>
+              </div>
+              <pre class="code-out tall" id="vfx-code"></pre>
+            </div>
+          </div>
+
+          <div class="tk-panel" id="tk-memory">
+            <div class="card">
+              <div class="card-head">
+                <h2>Local Project Memory</h2>
+                <button class="btn primary small" id="btn-mem-save" type="button">Save Entry</button>
+              </div>
+              <div class="form-grid">
+                <label>Key<input class="input" id="mem-key" placeholder="e.g. combat_architecture" /></label>
+                <label>Value<input class="input" id="mem-val" placeholder="e.g. Server-authoritative hitboxes in ServerScriptService/Combat" /></label>
+              </div>
+              <div class="mem-list" id="mem-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5B: LIVE 3D BUILD (Built-in Blender Live Viewport) -->
+        <section class="view scroll-view" id="view-blender-live">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">BUILT-IN BLENDER 3D VIEWPORT</div>
+              <h1 class="h1">Live 3D Build</h1>
+              <p class="sub" id="live3d-step">Waiting for AI 3D build — every 3D model request streams directly here from Built-in Blender.</p>
+            </div>
+            <div class="head-actions">
+              <span class="live3d-pill" id="live3d-status-pill">IDLE</span>
+              <button class="btn small" id="btn-live3d-wire" type="button">Wireframe</button>
+              <button class="btn small" id="btn-live3d-spin" type="button">Auto-Rotate: ON</button>
+              <button class="btn small" id="btn-live3d-replay" type="button">Replay Build</button>
+              <button class="btn small" id="btn-live3d-reset" type="button">Reset Camera</button>
+              <button class="btn small" id="btn-live3d-exports" type="button">Open Exports</button>
+            </div>
+          </div>
+
+          <div class="live3d-layout">
+            <div class="card live3d-stage-card">
+              <div class="live3d-stage" id="live3d-stage">
+                <canvas id="live3d-canvas"></canvas>
+                <div class="live3d-progress hidden" id="live3d-progress">Building 0%</div>
+                <div class="live3d-hud" id="live3d-hud">Drag to orbit · Scroll to zoom</div>
+              </div>
+              <div class="inline-row" style="flex-wrap:wrap;">
+                <span class="muted" style="font-size:11.5px;margin-right:4px;">Quick Live Build:</span>
+                <button class="btn small live3d-quick" data-preset="gun" type="button">Gun</button>
+                <button class="btn small live3d-quick" data-preset="leaderboard" type="button">Leaderboard</button>
+                <button class="btn small live3d-quick" data-preset="car" type="button">Car</button>
+                <button class="btn small live3d-quick" data-preset="chest" type="button">Chest</button>
+                <button class="btn small live3d-quick" data-preset="portal" type="button">Portal</button>
+                <button class="btn small live3d-quick" data-preset="sword" type="button">Sword</button>
+                <button class="btn small live3d-quick" data-preset="turret" type="button">Turret</button>
+                <button class="btn small live3d-quick" data-preset="crate" type="button">Crate</button>
+                <button class="btn primary small" id="btn-live3d-push" type="button" style="margin-left:auto;">Push to Studio</button>
+                <button class="btn small danger" id="btn-live3d-clear" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="live3d-side">
+              <div class="card" style="padding:12px;">
+                <div class="card-head" style="margin-bottom:8px;"><h2>Model Stats</h2><span class="muted" id="live3d-engine">—</span></div>
+                <div class="muted" id="live3d-stats" style="font-family:var(--mono);font-size:11.5px;">0 parts · 0 verts · 0 tris</div>
+              </div>
+              <div class="card" style="padding:12px;">
+                <div class="card-head" style="margin-bottom:8px;"><h2>Parts</h2></div>
+                <div class="live3d-parts" id="live3d-parts"><div class="muted">No parts yet.</div></div>
+              </div>
+              <div class="card" style="padding:12px;">
+                <div class="card-head" style="margin-bottom:8px;"><h2>Live Build Log</h2></div>
+                <div class="live3d-log" id="live3d-log">Ready — ask any AI to build a 3D model or click a Quick Live Build preset.</div>
+              </div>
+              <div class="card" style="padding:12px;">
+                <div class="card-head" style="margin-bottom:8px;"><h2>Recent Exports</h2></div>
+                <div class="live3d-exports" id="live3d-exports"><div class="muted">No exports yet.</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: AUDIOLAB -->
+        <section class="view scroll-view" id="view-audiolab">
+          <div class="page-head">
+            <div><div class="eyebrow">ELEVENLABS SOUND STUDIO</div><h1 class="h1">AudioLab</h1></div>
+            <button class="btn" id="btn-audio-folder" type="button">Open Audio Folder</button>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head"><h2>ElevenLabs API Key</h2></div>
+              <div class="inline-row">
+                <input class="input" id="audio-api-key" type="password" placeholder="sk_..." />
+                <button class="btn primary" id="btn-audio-save-key" type="button">Save Key</button>
+              </div>
+              <p class="muted" id="audio-key-status">Not configured</p>
+              <div class="card-head" style="margin-top:18px;"><h2>Generate SFX</h2></div>
+              <textarea class="textarea" id="audio-prompt" rows="3" placeholder="e.g. Heavy sci-fi energy sword swing with metallic shimmer"></textarea>
+              <div class="inline-row" style="margin-top:10px;">
+                <input class="input" id="audio-duration" type="number" min="0.5" max="22" step="0.5" value="2.5" style="max-width:110px" />
+                <button class="btn primary" id="btn-audio-gen" type="button">Generate Audio</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Generated Library</h2></div>
+              <div class="audio-list" id="audio-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: GAME ASSET VAULT (Real RBXL Models & MeshParts) -->
+        <section class="view scroll-view" id="view-vault">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">GAME ASSET VAULT</div>
+              <h1 class="h1">Real RBXL Assets</h1>
+            </div>
+            <div class="head-actions">
+              <button class="btn" id="btn-vault-open-dir" type="button">Open Folder</button>
+              <button class="btn primary" id="btn-vault-reindex" type="button">Re-index .rbxl</button>
+            </div>
+          </div>
+
+          <div class="vault-packs-row" id="vault-packs-row">
+            <div class="muted">Loading installed game packs…</div>
+          </div>
+
+          <div class="ws-filter-bar" style="margin-top:12px;">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="vault-search" placeholder="Search real booths, pets, trees, rocks, portals, signs, pillars..." />
+            </div>
+            <div class="pill-group" id="vault-cats">
+              <button class="pill active" data-vault-cat="" type="button">All</button>
+              <button class="pill" data-vault-cat="booth" type="button">Booths</button>
+              <button class="pill" data-vault-cat="pet" type="button">Pets</button>
+              <button class="pill" data-vault-cat="tree" type="button">Trees</button>
+              <button class="pill" data-vault-cat="rock" type="button">Rocks</button>
+              <button class="pill" data-vault-cat="portal" type="button">Portals</button>
+              <button class="pill" data-vault-cat="sign" type="button">Signs</button>
+              <button class="pill" data-vault-cat="pillar" type="button">Pillars</button>
+            </div>
+          </div>
+
+          <div class="vault-grid" id="vault-grid"></div>
+        </section>
+
+        <!-- VIEW: TOKEN USAGE (Daily / Weekly / Monthly) -->
+        <section class="view scroll-view" id="view-tokens">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">USAGE &amp; LIMITS</div>
+              <h1 class="h1">Token Usage</h1>
+            </div>
+            <div class="head-actions">
+              <div class="pill-group" id="tok-period-tabs">
+                <button class="pill active" data-tok-period="daily" type="button">Daily</button>
+                <button class="pill" data-tok-period="weekly" type="button">Weekly</button>
+                <button class="pill" data-tok-period="monthly" type="button">Monthly</button>
+              </div>
+              <button class="btn" id="btn-tok-refresh" type="button">Refresh</button>
+            </div>
+          </div>
+
+          <div class="tok-kpi-grid">
+            <div class="kpi-card tok-kpi">
+              <div class="kpi-label">TODAY</div>
+              <div class="kpi-value" id="tok-today-val">0</div>
+              <div class="muted" id="tok-today-sub">of 250k limit</div>
+              <div class="tok-progress"><div class="tok-progress-fill" id="tok-today-bar"></div></div>
+            </div>
+            <div class="kpi-card tok-kpi">
+              <div class="kpi-label">THIS WEEK</div>
+              <div class="kpi-value" id="tok-week-val">0</div>
+              <div class="muted" id="tok-week-sub">of 1.5M limit</div>
+              <div class="tok-progress"><div class="tok-progress-fill" id="tok-week-bar"></div></div>
+            </div>
+            <div class="kpi-card tok-kpi">
+              <div class="kpi-label">THIS MONTH</div>
+              <div class="kpi-value" id="tok-month-val">0</div>
+              <div class="muted" id="tok-month-sub">of 5.0M limit</div>
+              <div class="tok-progress"><div class="tok-progress-fill" id="tok-month-bar"></div></div>
+            </div>
+            <div class="kpi-card tok-kpi">
+              <div class="kpi-label">EST. TOKENS SAVED</div>
+              <div class="kpi-value" id="tok-saved-val" style="color:#4ade80;">0</div>
+              <div class="muted" id="tok-saved-sub">by Token Saver</div>
+              <div class="tok-progress"><div class="tok-progress-fill saved" style="width:100%"></div></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px;">
+            <div class="card-head">
+              <h2 id="tok-chart-title">Daily Usage (Last 14 Days)</h2>
+              <span class="muted" id="tok-chart-total">0 tokens</span>
+            </div>
+            <div class="tok-chart" id="tokens-chart"></div>
+          </div>
+
+          <div class="two-col" style="margin-top:14px;">
+            <div class="card">
+              <div class="card-head"><h2>Usage by AI / Model</h2><span class="muted" id="tok-req-count">0 requests</span></div>
+              <div class="tok-table-wrap">
+                <table class="tok-table">
+                  <thead>
+                    <tr><th>AI / Model</th><th>Reqs</th><th>Tokens</th><th>Share</th></tr>
+                  </thead>
+                  <tbody id="tokens-model-table">
+                    <tr><td colspan="4" class="muted" style="text-align:center;padding:18px;">No token usage recorded yet. Start chatting in Studio Chat!</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h2>Token Saver &amp; Limits</h2></div>
+              <label class="toggle-row">
+                <span><strong>Token Saver</strong> <span class="muted">(trim old history, cap tool outputs &amp; concise replies)</span></span>
+                <input type="checkbox" id="tok-saver-toggle" checked />
+              </label>
+              <label class="toggle-row">
+                <span><strong>Enforce Daily Limit</strong> <span class="muted">(block sends when today reaches limit)</span></span>
+                <input type="checkbox" id="tok-enforce-toggle" />
+              </label>
+              <div class="divider"></div>
+              <div class="form-grid">
+                <label>Daily Limit<input class="input" id="tok-daily-limit" type="number" min="1000" step="1000" value="250000" /></label>
+                <label>Weekly Limit<input class="input" id="tok-weekly-limit" type="number" min="1000" step="5000" value="1500000" /></label>
+                <label>Monthly Limit<input class="input" id="tok-monthly-limit" type="number" min="1000" step="10000" value="5000000" /></label>
+              </div>
+              <div class="row-end" style="margin-top:12px;">
+                <button class="btn danger small" id="btn-tok-reset" type="button">Reset History</button>
+                <button class="btn primary small" id="btn-tok-save" type="button">Save Limits</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: COMMANDS / ACTIVITY & LOGS -->
+        <section class="view scroll-view" id="view-activity">
+          <div class="page-head">
+            <div><div class="eyebrow">COMMANDS &amp; TELEMETRY</div><h1 class="h1">Activity &amp; Bridge Logs</h1></div>
+            <div class="head-actions">
+              <button class="btn" id="btn-refresh-logs" type="button">Refresh</button>
+              <button class="btn danger" id="btn-clear-activity" type="button">Clear Activity</button>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card"><div class="card-head"><h2>Tool Calls</h2></div><div class="activity-list" id="activity-list"></div></div>
+            <div class="card"><div class="card-head"><h2>Bridge Logs</h2></div><pre class="code-out tall" id="logs-output">Loading logs…</pre></div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: MCP & HEALTH -->
+        <section class="view scroll-view" id="view-connections">
+          <div class="page-head">
+            <div><div class="eyebrow">BRIDGE &amp; SERVERS</div><h1 class="h1">MCP Servers &amp; Health</h1></div>
+            <button class="btn primary" id="btn-run-doctor" type="button">Run Health Check</button>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head"><h2>Connected MCP Servers</h2></div>
+              <div class="server-list" id="server-list"></div>
+              <div class="divider"></div>
+              <div class="server-item" style="margin-bottom:10px;">
+                <div><strong>Built-in Blender 3D MCP</strong><div class="muted">blender_mcp.py · Auto-detects Blender + built-in OBJ fallback</div></div>
+                <button class="btn primary small" id="btn-conn-add-blender" type="button">1-Click Enable</button>
+              </div>
+              <div class="server-item" style="margin-bottom:12px;">
+                <div><strong>Google Antigravity MCP</strong><div class="muted" id="ag-mcp-status">Checking Antigravity CLI (agy)…</div></div>
+                <button class="btn primary small" id="btn-conn-add-antigravity" type="button">Connect Antigravity</button>
+              </div>
+              <h3 class="h3">Add Addon MCP Server</h3>
+              <div class="form-grid">
+                <label>Server ID<input class="input" id="srv-id" placeholder="e.g. blender" /></label>
+                <label>Command<input class="input" id="srv-cmd" placeholder="e.g. python" /></label>
+                <label>Arguments<input class="input" id="srv-args" placeholder="e.g. blender_mcp.py" /></label>
+              </div>
+              <button class="btn primary" id="btn-add-server" type="button" style="margin-top:10px;">Add MCP Server</button>
+            </div>
+            <div class="card"><div class="card-head"><h2>System Health Doctor</h2></div><div class="doctor-list" id="doctor-list"></div></div>
+          </div>
+        </section>
+
+        <!-- VIEW 9: SETTINGS -->
+        <section class="view scroll-view" id="view-settings">
+          <div class="page-head">
+            <div><div class="eyebrow">PREFERENCES</div><h1 class="h1">Settings</h1></div>
+            <button class="btn primary" id="btn-save-settings" type="button">Save Changes</button>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head"><h2>Appearance</h2></div>
+              <label class="field-label">Theme</label>
+              <div class="pill-group" id="theme-picks">
+                <button class="pill active" data-theme-val="obsidian" type="button">Obsidian</button>
+                <button class="pill" data-theme-val="midnight" type="button">Midnight</button>
+                <button class="pill" data-theme-val="doomsday" type="button">Doomsday</button>
+                <button class="pill" data-theme-val="christmas" type="button">Christmas</button>
+                <button class="pill" data-theme-val="light" type="button">Light</button>
+              </div>
+              <label class="field-label" style="margin-top:16px;">Accent Color</label>
+              <div class="swatch-row" id="accent-picks">
+                <button class="swatch active" data-accent-val="indigo" style="--sw:#6366f1" type="button"></button>
+                <button class="swatch" data-accent-val="cyan" style="--sw:#06b6d4" type="button"></button>
+                <button class="swatch" data-accent-val="emerald" style="--sw:#10b981" type="button"></button>
+                <button class="swatch" data-accent-val="amber" style="--sw:#f59e0b" type="button"></button>
+                <button class="swatch" data-accent-val="rose" style="--sw:#f43f5e" type="button"></button>
+              </div>
+              <div class="divider"></div>
+              <label class="field-label">Default Reasoning Level (All AIs)</label>
+              <div class="pill-group" id="reasoning-picks">
+                <button class="pill" data-reason-val="instant" type="button">Instant</button>
+                <button class="pill" data-reason-val="low" type="button">Low</button>
+                <button class="pill active" data-reason-val="medium" type="button">Medium</button>
+                <button class="pill" data-reason-val="high" type="button">High</button>
+                <button class="pill" data-reason-val="max" type="button">Max</button>
+              </div>
+              <div class="divider"></div>
+              <label class="toggle-row"><span>Minimize to system tray on close</span><input type="checkbox" id="set-tray" checked /></label>
+              <label class="toggle-row"><span>Discord Rich Presence</span><input type="checkbox" id="set-discord" checked /></label>
+              <label class="toggle-row"><span>Auto-install updates on new release</span><input type="checkbox" id="set-autoupdate" checked /></label>
+              <div class="inline-row" style="margin-top:8px;justify-content:space-between;">
+                <span class="muted" id="update-status-txt">v2.3.1 · Up to date</span>
+                <button class="btn small" id="btn-check-updates" type="button">Check for Updates</button>
+              </div>
+              <div class="inline-row" style="margin-top:8px;justify-content:space-between;">
+                <span class="muted">Need a quick refresher?</span>
+                <button class="btn small" id="btn-replay-tutorial" type="button">Replay Welcome Tutorial</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Global System Prompt</h2></div>
+              <p class="muted">Appended automatically to every new AI agent session across all 17 providers.</p>
+              <textarea class="textarea" id="set-global-prompt" rows="7" placeholder="e.g. Always use strict Luau typing and keep scripts modular..."></textarea>
+              <div class="row-end" style="margin-top:12px;">
+                <button class="btn" id="btn-open-root-dir" type="button">Open App Folder</button>
+                <button class="btn" id="btn-open-ext-dir" type="button">Open Extension Folder</button>
+              </div>
+              <div class="divider"></div>
+              <div class="card-head" style="margin-bottom:6px;">
+                <h2>AI API Keys &amp; Custom Providers</h2>
+                <button class="btn primary small" id="btn-settings-add-api" type="button">+ Add API Key</button>
+              </div>
+              <p class="muted" style="margin:0 0 8px;">Keys are stored locally in <code>chat_config.json</code> and never uploaded.</p>
+              <div id="settings-api-profiles"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ── Ultra-Slim Bottom Status Bar (24px, like reference image) ─── -->
+    <footer class="statusbar">
+      <div class="sb-left">
+        <span class="status-dot" id="sb-dot"></span>
+        <span id="sb-bridge-txt">Bridge starting…</span>
+        <span class="sb-sep">·</span>
+        <span id="sb-studio-txt">Studio waiting</span>
+      </div>
+      <div class="sb-right">
+        <span id="sb-counts">160 skills · 983 icons</span>
+        <span class="sb-sep">·</span>
+        <span>core 2.3.1</span>
+        <span>v2.3.1</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ── Google Account Auth Modal ─────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="card-head">
+        <h2>ZeroScript Account</h2>
+        <button class="btn small" id="btn-close-auth-modal" type="button">Close</button>
+      </div>
+      <div id="auth-signed-in-view" class="hidden">
+        <div class="auth-profile-card">
+          <div class="auth-avatar-lg" id="auth-avatar-lg">G</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;" id="auth-user-name">User</div>
+            <div class="muted" id="auth-user-email">email@example.com</div>
+            <span class="ws-injected-pill" id="auth-provider-badge" style="margin-top:4px;display:inline-block;">Google Account</span>
+          </div>
+        </div>
+        <div class="row-end" style="margin-top:14px;">
+          <button class="btn danger" id="btn-auth-logout" type="button">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="auth-signed-out-view">
+        <p class="muted" style="margin-bottom:14px;">Sign in with Google to save your profile and stay signed in across Gemini, AI Studio, and all in-app AI providers.</p>
+        <button class="btn-google" id="btn-auth-google" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M23 12.2c0-.9-.1-1.6-.2-2.3H12.2v4.1h6.2c-.1 1-.8 2.5-2.3 3.6l3.3 2.5c2-1.8 3.6-4.7 3.6-7.9z"/><path fill="#34A853" d="M12.2 23c3 0 5.6-1 7.4-2.7l-3.5-2.7c-.9.6-2.2 1.1-3.9 1.1-3 0-5.5-2-6.4-4.6l-3.5 2.6C4 20.5 7.8 23 12.2 23z"/><path fill="#FBBC05" d="M5.8 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2L2.3 7.1C1.5 8.6 1 10.2 1 12s.5 3.4 1.2 4.9l3.6-2.7z"/><path fill="#EA4335" d="M12.2 5.3c2.1 0 3.5.9 4.3 1.6l3.2-3C17.8 2.1 15.3 1 12.2 1 7.8 1 4 3.5 2.2 7.1l3.6 2.8c.9-2.6 3.4-4.6 6.4-4.6z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="divider"></div>
+        <div class="field-label">Or Quick Local Profile</div>
+        <div class="form-grid">
+          <input class="input" id="auth-local-name" placeholder="Display name" autocomplete="off" />
+          <input class="input" id="auth-local-email" placeholder="Email (optional)" autocomplete="off" />
+        </div>
+        <div class="row-end">
+          <button class="btn small" id="btn-auth-local" type="button">Save Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Command Palette (Ctrl+K) ──────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="palette-modal">
+    <div class="palette-box">
+      <input class="palette-input" id="palette-input" placeholder="Jump to any AI provider, skill, or action..." />
+      <div class="palette-results" id="palette-results"></div>
+    </div>
+  </div>
+
+  <!-- ── Skill Editor Modal ────────────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="skill-modal">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="skill-modal-title">Edit Skill</h2>
+        <button class="btn small" id="btn-close-skill-modal" type="button">Close</button>
+      </div>
+      <div class="form-grid">
+        <label>Skill Name<input class="input" id="sk-name" /></label>
+        <label>Category<input class="input" id="sk-cat" placeholder="Gameplay / UI / Building" /></label>
+      </div>
+      <label class="field-label" style="margin-top:10px;">Markdown Playbook</label>
+      <textarea class="textarea code" id="sk-content" rows="12"></textarea>
+      <div class="row-end" style="margin-top:12px;">
+        <button class="btn danger hidden" id="btn-delete-skill" type="button">Delete</button>
+        <button class="btn primary" id="btn-save-skill" type="button">Save Skill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Welcome Tutorial Modal ────────────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tut-title">
+    <div class="modal-card tutorial-card">
+      <div class="tut-head">
+        <div class="tut-brand">
+          <span class="tut-logo-badge">Z</span>
+          <div>
+            <div class="tut-eyebrow">QUICK START GUIDE</div>
+            <div class="tut-step-counter" id="tut-step-counter">Step 1 of 5</div>
+          </div>
+        </div>
+        <button class="btn small" id="btn-tut-skip" type="button">Skip</button>
+      </div>
+
+      <div class="tut-progress"><div class="tut-progress-fill" id="tut-progress-fill"></div></div>
+
+      <div class="tut-body">
+        <!-- Step 1: Welcome -->
+        <div class="tut-step active" data-tut-step="0">
+          <h2 class="tut-title" id="tut-title">Welcome to ZeroScript Studio</h2>
+          <p class="tut-desc">Build, script, animate, and generate 3D assets directly inside Roblox Studio with zero browser extensions required.</p>
+          <div class="tut-hero-grid">
+            <div class="tut-feature">
+              <div class="tut-feat-ico">⚡</div>
+              <div class="tut-feat-title">Studio Chat</div>
+              <div class="tut-feat-sub">Built-in zero-key AI chat with Full Autonomy &amp; auto-run MCP tools.</div>
+            </div>
+            <div class="tut-feature">
+              <div class="tut-feat-ico">🌐</div>
+              <div class="tut-feat-title">17 Web Providers</div>
+              <div class="tut-feat-sub">DeepSeek, Claude, ChatGPT, Gemini, Grok &amp; more — right inside the app.</div>
+            </div>
+            <div class="tut-feature">
+              <div class="tut-feat-ico">🧊</div>
+              <div class="tut-feat-title">3D, Vault &amp; Skills</div>
+              <div class="tut-feat-sub">Built-in Blender 4.2, 505 real .rbxl assets, 983 UI icons &amp; 160+ skills.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Connect Roblox Studio -->
+        <div class="tut-step" data-tut-step="1">
+          <h2 class="tut-title">Connect Roblox Studio in 30s</h2>
+          <p class="tut-desc">ZeroScript bridges your AI directly to your open Roblox place over the official local MCP server.</p>
+          <div class="tut-live-row">
+            <div class="tut-live-pill" id="tut-studio-status">
+              <span class="status-dot" id="tut-studio-dot"></span>
+              <span id="tut-studio-txt">Checking Studio connection…</span>
+            </div>
+            <button class="btn small" id="btn-tut-refresh" type="button">Refresh Connection</button>
+          </div>
+          <ol class="tut-checklist">
+            <li><span class="tut-num">1</span><div><strong>Open Roblox Studio</strong> and load any Place (or create a new Baseplate).</div></li>
+            <li><span class="tut-num">2</span><div>Open <strong>Assistant AI → ⋯ → Manage MCP Servers</strong> and turn on <strong>Enable Studio as MCP Server</strong>.</div></li>
+            <li><span class="tut-num">3</span><div>Watch the pill above turn green — every AI chat and Web Provider links automatically.</div></li>
+          </ol>
+        </div>
+
+        <!-- Step 3: Studio Chat -->
+        <div class="tut-step" data-tut-step="2">
+          <h2 class="tut-title">Studio Chat (Instant Zero-Key AI)</h2>
+          <p class="tut-desc">Start building right away without logging into any website or paying for API keys.</p>
+          <ul class="tut-bullets">
+            <li><strong>Build / Plan / Ask</strong> modes let you switch between direct edits, step-by-step planning, or quick Q&amp;A.</li>
+            <li><strong>Think Slider</strong> controls reasoning depth &amp; step budget (Instant → Low → Medium → High → Max).</li>
+            <li><strong>Full Autonomy</strong> executes Roblox Studio &amp; Blender 4.2 commands automatically and summarizes changes.</li>
+            <li><strong>Attach Reference Images</strong> (paperclip, paste, or drag-and-drop) to build matching 3D models.</li>
+          </ul>
+          <div class="tut-cta-row">
+            <button class="btn primary small" id="btn-tut-go-chat" type="button">Try Studio Chat →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Web Providers & Unlimited Agents -->
+        <div class="tut-step" data-tut-step="3">
+          <h2 class="tut-title">Web Providers &amp; Unlimited Agents</h2>
+          <p class="tut-desc">Prefer your own DeepSeek, Claude, ChatGPT, or Gemini account? Launch them right inside ZeroScript.</p>
+          <ol class="tut-checklist">
+            <li><span class="tut-num">1</span><div>Click <strong>Web Providers</strong> in the sidebar and choose any of the 17 embedded AI sites.</div></li>
+            <li><span class="tut-num">2</span><div>Sign in once — ZeroScript remembers your session and injects the <strong>ZeroScript control bar</strong> automatically.</div></li>
+            <li><span class="tut-num">3</span><div>Click <strong>▶︎ Start agent</strong> in the bar (or press <kbd>Alt</kbd>+<kbd>Z</kbd>) to connect the chat directly to Studio.</div></li>
+          </ol>
+          <p class="tut-note">Tip: Use <strong>Unlimited Agents (Swarm)</strong> to run multiple specialist tabs in parallel (Architect, Scripter, UI, 3D, QA).</p>
+          <div class="tut-cta-row">
+            <button class="btn primary small" id="btn-tut-go-providers" type="button">Open Web Providers →</button>
+          </div>
+        </div>
+
+        <!-- Step 5: 3D, Vault & Shortcuts -->
+        <div class="tut-step" data-tut-step="4">
+          <h2 class="tut-title">3D Models, Asset Vault &amp; Shortcuts</h2>
+          <p class="tut-desc">Everything you need for polished Roblox games is already built in.</p>
+          <div class="tut-hero-grid two">
+            <div class="tut-feature">
+              <div class="tut-feat-ico">🏗️</div>
+              <div class="tut-feat-title">Live 3D Build (Blender 4.2)</div>
+              <div class="tut-feat-sub">Ask for a sword, gun, car, throne, or custom prop — preview it spinning live and auto-push to Studio.</div>
+            </div>
+            <div class="tut-feature">
+              <div class="tut-feat-ico">📦</div>
+              <div class="tut-feat-title">Game Asset Vault</div>
+              <div class="tut-feat-sub">Search and 1-click insert 505 real Models &amp; 7,830 MeshParts from installed .rbxl packs.</div>
+            </div>
+          </div>
+          <div class="tut-kbd-grid">
+            <div class="tut-kbd-item"><kbd>Ctrl</kbd>+<kbd>K</kbd><span>Quick Command Palette</span></div>
+            <div class="tut-kbd-item"><kbd>Ctrl</kbd>+<kbd>N</kbd><span>Open Web Providers</span></div>
+            <div class="tut-kbd-item"><kbd>Alt</kbd>+<kbd>Z</kbd><span>Start / Stop Agent</span></div>
+            <div class="tut-kbd-item"><span class="tut-emoji">🎄</span><span>Toggle Christmas Theme</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tut-footer">
+        <label class="tut-dont-show">
+          <input type="checkbox" id="tut-dont-show" />
+          <span>Don't show on startup</span>
+        </label>
+        <div class="tut-dots" id="tut-dots" aria-label="Tutorial steps"></div>
+        <div class="tut-nav">
+          <button class="btn small" id="btn-tut-back" type="button">Back</button>
+          <button class="btn primary small" id="btn-tut-next" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toast-host"></div>
+  <script src="logos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

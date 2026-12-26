@@ -1,0 +1,1347 @@
+{
+  "sidebar": [
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "brand-row"
+      },
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "brand-left"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "brand-mark",
+                "aria-hidden": "true"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "18",
+                    "height": "18",
+                    "fill": "none"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M5 18L11.5 5L14.8 11.6L19 9.5L13.2 19H5Z",
+                        "stroke": "currentColor",
+                        "stroke-width": "1.9",
+                        "stroke-linejoin": "round"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "circle",
+                      "attrs": {
+                        "cx": "17.5",
+                        "cy": "5.5",
+                        "r": "1.6",
+                        "fill": "currentColor"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "brand-name"
+              },
+              "children": [
+                "ZeroScript"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "brand-ver",
+            "id": "brand-ver"
+          },
+          "children": [
+            "V1.9.2"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "button",
+      "attrs": {
+        "class": "palette-trigger",
+        "id": "btn-open-palette",
+        "type": "button",
+        "title": "Open Command Palette (Ctrl+K)"
+      },
+      "children": [
+        {
+          "tag": "span",
+          "attrs": {
+            "class": "pal-left"
+          },
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewbox": "0 0 24 24",
+                "width": "14",
+                "height": "14",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "2",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round"
+              },
+              "children": [
+                {
+                  "tag": "circle",
+                  "attrs": {
+                    "cx": "11",
+                    "cy": "11",
+                    "r": "7"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": "21",
+                    "y1": "21",
+                    "x2": "16.65",
+                    "y2": "16.65"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "children": [
+                "Quick jump..."
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "kbd",
+          "attrs": {},
+          "children": [
+            "Ctrl K"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "nav",
+      "attrs": {
+        "class": "side-nav",
+        "id": "side-nav"
+      },
+      "children": [
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item active",
+            "data-view": "home"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M3 10.5L12 3l9 7.5"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M5 9.5V20h5v-6h4v6h5V9.5"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "Home"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "OVERVIEW, AI, GUIDES"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item",
+            "data-view": "chat"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M12 3l1.9 4.5L18.5 9.4l-4.6 1.9L12 16l-1.9-4.7L5.5 9.4l4.6-1.9L12 3z"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M5 17v4M3 19h4M19 16v3M17.5 17.5h3"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "Studio Chat"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "CUSTOM API & COMMANDS"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item",
+            "data-view": "audiolab"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M3 12h2l2.5-6 3 12 3-9 2.5 5 2-2h3"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "AudioLab"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "ELEVENLABS STUDIO"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item",
+            "data-view": "activity"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "polyline",
+                      "attrs": {
+                        "points": "22 12 18 12 15 21 9 3 6 12 2 12"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "Activity"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "LIVE TOOL INSPECTOR"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-badge",
+                "id": "nav-activity-badge"
+              },
+              "children": [
+                "0"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item",
+            "data-view": "environment"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "3",
+                        "y": "3",
+                        "width": "8",
+                        "height": "8",
+                        "rx": "1.5"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "13",
+                        "y": "3",
+                        "width": "8",
+                        "height": "8",
+                        "rx": "1.5"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "rect",
+                      "attrs": {
+                        "x": "3",
+                        "y": "13",
+                        "width": "8",
+                        "height": "8",
+                        "rx": "1.5"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M17 13v8M13 17h8"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "Skills"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "PLAYBOOKS & PRESETS"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item",
+            "data-view": "toolkit"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "Toolkit"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "AUDITOR, MODULES, MEMORY"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-badge",
+                "id": "nav-toolkit-badge"
+              },
+              "children": [
+                "60"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item",
+            "data-view": "prompts"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "Prompts"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "GLOBAL RULES & LIBRARY"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item",
+            "data-view": "connections"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "circle",
+                      "attrs": {
+                        "cx": "7",
+                        "cy": "7",
+                        "r": "3"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "circle",
+                      "attrs": {
+                        "cx": "17",
+                        "cy": "17",
+                        "r": "3"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M9.5 9.5l5 5"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M14 7h3a2 2 0 0 1 2 2v3"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "Connections"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "MCP & HEALTH DOCTOR"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "nav-item",
+            "data-view": "settings"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-ic"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "16",
+                    "height": "16",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "1.8",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "circle",
+                      "attrs": {
+                        "cx": "12",
+                        "cy": "12",
+                        "r": "3"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .7.41 1.33 1.05 1.6.15.06.31.1.48.1H21a2 2 0 1 1 0 4h-.09c-.7 0-1.33.41-1.51 1Z"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-text"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-title"
+                  },
+                  "children": [
+                    "Settings"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "nav-sub"
+                  },
+                  "children": [
+                    "THEME & PREFERENCES"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "nav-pill",
+                "aria-hidden": "true"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "side-bottom"
+      },
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "social-row"
+          },
+          "children": [
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "social-btn",
+                "data-url": "https://github.com/sebattfg/ZeroScript-Free"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "14",
+                    "height": "14",
+                    "fill": "currentColor"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                "\n            GitHub\n          "
+              ]
+            },
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "social-btn",
+                "data-url": "https://discord.gg/D5G2HAzX8z"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "14",
+                    "height": "14",
+                    "fill": "currentColor"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.6 1.25a18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.68 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08 0c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08 0c.12.1.24.2.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.23 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.98 0c-1.19 0-2.16-1.08-2.16-2.42 0-1.33.95-2.42 2.16-2.42 1.2 0 2.17 1.1 2.15 2.42 0 1.34-.94 2.42-2.15 2.42Z"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                "\n            Discord\n          "
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "profile-card"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "profile-avatar",
+                "id": "profile-avatar"
+              },
+              "children": [
+                "B"
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "profile-meta"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "profile-name",
+                    "id": "profile-name"
+                  },
+                  "children": [
+                    "Builder"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "profile-role",
+                    "id": "profile-role"
+                  },
+                  "children": [
+                    "16 AI � LOCAL BRIDGE"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "icon-mini",
+                "id": "btn-quit-side",
+                "title": "Quit ZeroScript completely"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "attrs": {
+                    "viewbox": "0 0 24 24",
+                    "width": "14",
+                    "height": "14",
+                    "fill": "none",
+                    "stroke": "currentColor",
+                    "stroke-width": "2",
+                    "stroke-linecap": "round",
+                    "stroke-linejoin": "round"
+                  },
+                  "children": [
+                    {
+                      "tag": "path",
+                      "attrs": {
+                        "d": "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "polyline",
+                      "attrs": {
+                        "points": "16 17 21 12 16 7"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "line",
+                      "attrs": {
+                        "x1": "21",
+                        "y1": "12",
+                        "x2": "9",
+                        "y2": "12"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "header": [
+    {
+      "tag": "div",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "eyebrow",
+            "id": "page-eyebrow"
+          },
+          "children": [
+            "— HOME"
+          ]
+        },
+        {
+          "tag": "h1",
+          "attrs": {
+            "class": "page-greeting",
+            "id": "page-title"
+          },
+          "children": [
+            "Good evening, Builder"
+          ]
+        },
+        {
+          "tag": "p",
+          "attrs": {
+            "class": "page-sub",
+            "id": "page-sub"
+          },
+          "children": [
+            "Bridge online. Pick a chat, equip skills, build."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "header-actions"
+      },
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "status-pill",
+            "id": "header-pill"
+          },
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "pulse-dot"
+              },
+              "children": []
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "id": "header-pill-txt"
+              },
+              "children": [
+                "BRIDGE ONLINE"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "hdr-btn",
+            "id": "btn-sound-toggle",
+            "title": "Toggle UI Sound Effects (On/Off)"
+          },
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewbox": "0 0 24 24",
+                "width": "16",
+                "height": "16",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "1.8",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round"
+              },
+              "children": [
+                {
+                  "tag": "polygon",
+                  "attrs": {
+                    "points": "11 5 6 9 2 9 2 15 6 15 11 19 11 5"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M15.54 8.46a5 5 0 0 1 0 7.07"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M19.07 4.93a10 10 0 0 1 0 14.14"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "hdr-btn badge-host",
+            "id": "btn-open-logs",
+            "title": "Open Live Bridge Logs"
+          },
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewbox": "0 0 24 24",
+                "width": "16",
+                "height": "16",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "1.8",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round"
+              },
+              "children": [
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "polyline",
+                  "attrs": {
+                    "points": "14 2 14 8 20 8"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": "16",
+                    "y1": "13",
+                    "x2": "8",
+                    "y2": "13"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": "16",
+                    "y1": "17",
+                    "x2": "8",
+                    "y2": "17"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "hdr-badge",
+                "id": "logs-badge"
+              },
+              "children": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "hdr-btn",
+            "id": "btn-refresh-top",
+            "title": "Refresh Bridge & Studio"
+          },
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewbox": "0 0 24 24",
+                "width": "16",
+                "height": "16",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "1.8",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round"
+              },
+              "children": [
+                {
+                  "tag": "polyline",
+                  "attrs": {
+                    "points": "23 4 23 10 17 10"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M20.49 15a9 9 0 1 1-2.12-9.36L23 10"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "hdr-btn",
+            "id": "btn-restart-top",
+            "title": "Restart Roblox MCP Proxy"
+          },
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewbox": "0 0 24 24",
+                "width": "16",
+                "height": "16",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "1.8",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round"
+              },
+              "children": [
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M18.36 6.64a9 9 0 1 1-12.73 0"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "line",
+                  "attrs": {
+                    "x1": "12",
+                    "y1": "2",
+                    "x2": "12",
+                    "y2": "12"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

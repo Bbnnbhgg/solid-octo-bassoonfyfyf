@@ -1,0 +1,440 @@
+{
+  "manifest_version": 3,
+  "name": "ZeroScript Free × Roblox Studio Agent",
+  "version": "1.9.5",
+  "description": "Turn Claude, ChatGPT, DeepSeek, Gemini, Google AI Studio, Grok, Mistral, Kimi, GLM, Qwen, Arena, Meta AI, Hunyuan, Duck.ai, DeepAI Chat, Freebuff & Xiaomi MiMo into a Roblox Studio agent with curated Anti-Slop Skills, Advanced Debugger & 60-Gate Luau Auditor.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chat.deepseek.com/*",
+    "https://deepseek.com/*",
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://www.chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*",
+    "https://aistudio.google.com/*",
+    "https://grok.com/*",
+    "https://chat.mistral.ai/*",
+    "https://www.kimi.ai/*",
+    "https://kimi.ai/*",
+    "https://chat.z.ai/*",
+    "https://chat.qwen.ai/*",
+    "https://arena.ai/*",
+    "https://www.arena.ai/*",
+    "https://lmarena.ai/*",
+    "https://www.lmarena.ai/*",
+    "https://beta.lmarena.ai/*",
+    "https://chat.lmsys.org/*",
+    "https://www.meta.ai/*",
+    "https://meta.ai/*",
+    "https://aistudio.tencent.ai/*",
+    "https://yuanbao.tencent.com/*",
+    "https://duck.ai/*",
+    "https://deepai.org/*",
+    "https://freebuff.com/*",
+    "https://aistudio.xiaomimimo.com/*",
+    "http://127.0.0.1/*",
+    "ws://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ZeroScript Free",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/deepseek.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/claude.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://www.chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "providers/chatgpt-cm.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://www.chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/chatgpt.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/gemini.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://aistudio.google.com/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/aistudio.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://grok.com/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/grok.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chat.mistral.ai/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/mistral.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.kimi.ai/*",
+        "https://kimi.ai/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/kimi.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chat.z.ai/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/glm.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://arena.ai/*",
+        "https://www.arena.ai/*",
+        "https://lmarena.ai/*",
+        "https://www.lmarena.ai/*",
+        "https://beta.lmarena.ai/*",
+        "https://chat.lmsys.org/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/arena.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.meta.ai/*",
+        "https://meta.ai/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/meta.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chat.qwen.ai/*"
+      ],
+      "js": [
+        "providers/qwen-net.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://chat.qwen.ai/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/qwen.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://aistudio.tencent.ai/*",
+        "https://yuanbao.tencent.com/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/hunyuan.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://duck.ai/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/duckai.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://deepai.org/*"
+      ],
+      "include_globs": [
+        "https://deepai.org/chat/deepseek-v4.1-flash*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/deepai.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css",
+        "providers/deepai.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://freebuff.com/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/freebuff.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://aistudio.xiaomimimo.com/*"
+      ],
+      "js": [
+        "core/config.js",
+        "core/parser.js",
+        "providers/mimo.js",
+        "ui/theme.js",
+        "ui/composer.js",
+        "core/main.js"
+      ],
+      "css": [
+        "overlay.css",
+        "ui/composer-refined.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/inter-latin.woff2",
+        "ui/brand.png",
+        "ui/doomsday-mini.webp"
+      ],
+      "matches": [
+        "https://chat.deepseek.com/*",
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://www.chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://aistudio.google.com/*",
+        "https://grok.com/*",
+        "https://chat.mistral.ai/*",
+        "https://www.kimi.ai/*",
+        "https://kimi.ai/*",
+        "https://chat.z.ai/*",
+        "https://arena.ai/*",
+        "https://www.arena.ai/*",
+        "https://lmarena.ai/*",
+        "https://www.lmarena.ai/*",
+        "https://beta.lmarena.ai/*",
+        "https://chat.lmsys.org/*",
+        "https://www.meta.ai/*",
+        "https://meta.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://aistudio.tencent.ai/*",
+        "https://yuanbao.tencent.com/*",
+        "https://duck.ai/*",
+        "https://deepai.org/*",
+        "https://freebuff.com/*",
+        "https://aistudio.xiaomimimo.com/*"
+      ]
+    }
+  ]
+}

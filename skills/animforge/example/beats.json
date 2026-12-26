@@ -1,0 +1,14 @@
+{
+ "beats": [
+  {"name": "ready", "frames": [0, 5], "right_hand": "low in front of the right hip, holding the sword", "left_hand": "hangs a little in front of the left hip",
+   "legs": "left foot in front, right foot behind, both flat", "body": "upright, turned a little to the right, eyes ahead", "weapon": "points forward and up", "notes": "stands still", "unclear": ""},
+  {"name": "wind-up", "frames": [5, 17], "right_hand": "goes up and back over the right shoulder, holds at the top from f14", "left_hand": "comes up in front of the chest",
+   "legs": "both feet stay planted, the weight goes to the back leg", "body": "turns to the right and leans back a little, the head stays on the target", "weapon": "swings round behind the back, tip down", "notes": "", "unclear": ""},
+  {"name": "strike", "frames": [17, 21], "right_hand": "comes down in one arc from behind the shoulder to in front of the belly", "left_hand": "is thrown out to the left and back",
+   "legs": "both feet stay planted, the hips drop a little", "body": "turns to the left and bends forward", "weapon": "the edge leads, the hit is at f21", "notes": "4 frames", "unclear": ""},
+  {"name": "follow-through", "frames": [21, 29], "right_hand": "sinks a little further, then rests", "left_hand": "stays out to the left", "legs": "planted, the weight is on the front leg",
+   "body": "turns and bends a little further, then rests", "weapon": "points forward, tip a little down", "notes": "", "unclear": ""},
+  {"name": "recovery", "frames": [29, 40], "right_hand": "back to the ready pose", "left_hand": "back to the ready pose", "legs": "planted, the hips come up again", "body": "back to the ready pose",
+   "weapon": "back to the ready pose", "notes": "", "unclear": ""}
+ ]
+}

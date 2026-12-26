@@ -1,0 +1,446 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+@font-face {
+  font-family: "ZS Inter";
+  src: url(ui/inter-latin.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Doomsday: graphite, brushed silver and emerald. All colours are local to
+   the bar so themes on the host page are left untouched. */
+#zs-bar#zs-bar.zs-refined {
+  --zs-surface: #0b1515; --zs-surface-2: #192a2a;
+  --zs-text: #eaf5f0; --zs-muted: #a6bcb6; --zs-line: #344d49;
+  --zs-pill: #1b302e; --zs-pill-hover: #264640;
+  --zs-accent: #65f5a5; --zs-silver: #c3d8d1; --zs-glow: #32db83;
+  --zs-ink: #072b1b; --zs-ok: #70eba9; --zs-warn: #ffd084; --zs-red: #ffb4b9;
+  --zs-shadow: #0004; --zs-danger-bg: #48232c;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 9px 6px 12px;
+  border: 1px solid var(--zs-line);
+  border-radius: 14px;
+  color: var(--zs-text);
+  background: linear-gradient(115deg, var(--zs-surface-2), var(--zs-surface) 56%);
+  box-shadow: 0 4px 14px var(--zs-shadow), inset 0 1px #ffffff0e;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font: 500 12px/1.35 "ZS Inter", "Segoe UI", sans-serif;
+  letter-spacing: -.012em;
+  text-align: left;
+  direction: ltr;
+  container: none / normal;
+  isolation: isolate;
+}
+html.zs-light #zs-bar#zs-bar.zs-refined {
+  --zs-surface: #f5fbf7; --zs-surface-2: #e1eee8;
+  --zs-text: #10271f; --zs-muted: #405f53; --zs-line: #b7cfc3;
+  --zs-pill: #deeee5; --zs-pill-hover: #cee6d8;
+  --zs-accent: #086440; --zs-silver: #28493e; --zs-glow: #138354;
+  --zs-ink: #fff; --zs-ok: #086440; --zs-warn: #834604; --zs-red: #a41b34;
+  --zs-shadow: #122a211a; --zs-danger-bg: #ffe5e9;
+}
+html[data-zs-theme="classic"] #zs-bar#zs-bar.zs-refined {
+  --zs-surface: #0c101e; --zs-surface-2: #151b32; --zs-text: #f3f6ff;
+  --zs-muted: #afbdd5; --zs-line: #394463; --zs-pill: #202c49;
+  --zs-pill-hover: #2d3c62; --zs-accent: #a5b4fc; --zs-silver: #d7e1ff;
+  --zs-glow: #818cf8; --zs-ink: #10152b;
+}
+html.zs-light[data-zs-theme="classic"] #zs-bar#zs-bar.zs-refined {
+  --zs-surface: #f8fafe; --zs-surface-2: #eef2ff; --zs-text: #141926;
+  --zs-muted: #495778; --zs-line: #c3cae5; --zs-pill: #e4e8fa;
+  --zs-pill-hover: #d5dafa; --zs-accent: #4338ca; --zs-silver: #243462;
+  --zs-glow: #4f46e5; --zs-ink: #fff;
+}
+#zs-bar#zs-bar.zs-refined.zs-bar-inline { position: relative; }
+#zs-bar#zs-bar.zs-refined.zs-bar-anchored:not(.zs-bar-outside),
+#zs-bar#zs-bar.zs-refined.zs-bar-inside {
+  border-radius: 14px 14px 0 0;
+  box-shadow: none;
+}
+#zs-bar.zs-refined .zs-shell { width: 100%; min-width: 0; container: zs-tools / inline-size; }
+#zs-bar.zs-refined :is(.zs-row, .zs-identity, .zs-controls, .zs-status) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#zs-bar.zs-refined .zs-row { gap: 14px; }
+#zs-bar.zs-refined .zs-logo-badge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: var(--zs-accent);
+  background: linear-gradient(155deg, var(--zs-pill-hover), var(--zs-surface));
+  border: 1px solid var(--zs-line);
+  border-radius: 8px;
+  box-shadow: inset 0 1px #ffffff22;
+}
+#zs-bar.zs-refined .zs-logo { width: 17px; height: 14px; border-radius: 0; }
+#zs-bar.zs-refined #zs-brand { color: var(--zs-text); font: 700 13px/1.2 "ZS Inter", "Segoe UI", sans-serif; letter-spacing: -.025em; }
+#zs-bar.zs-refined .zs-status {
+  position: relative;
+  flex: 0 1 auto;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  min-height: 28px;
+  cursor: pointer;
+}
+#zs-bar.zs-refined .zs-status::before { content: ""; width: 1px; height: 15px; background: var(--zs-line); margin-right: 5px; flex: none; }
+#zs-bar.zs-refined #zs-dot { width: 7px; height: 7px; background: var(--zs-muted); cursor: inherit; }
+#zs-bar.zs-refined #zs-dot.on { background: var(--zs-ok); box-shadow: 0 0 0 3px #32db831a; }
+#zs-bar.zs-refined #zs-dot.warn { background: var(--zs-warn); }
+#zs-bar.zs-refined #zs-state { flex: 0 1 auto; font-size: 11.5px; color: var(--zs-muted); }
+#zs-bar.zs-refined #zs-state b { color: var(--zs-silver); font-weight: 600; }
+#zs-bar.zs-refined.tone-active #zs-state b { color: var(--zs-ok); }
+#zs-bar.zs-refined.tone-warn #zs-state b { color: var(--zs-warn); }
+#zs-bar.zs-refined .zs-status:hover #zs-state { color: var(--zs-text); }
+#zs-bar.zs-refined .zs-controls { margin-left: auto; flex: none; gap: 5px; }
+
+#zs-bar#zs-bar.zs-refined :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: auto;
+  height: 30px;
+  min-height: 30px;
+  min-width: 0;
+  padding: 0 9px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--zs-silver);
+  font: 550 11.5px/1.3 "ZS Inter", "Segoe UI", sans-serif;
+  text-align: left;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: none;
+  transition: background-color 70ms ease, color 70ms ease;
+}
+#zs-bar.zs-refined :is(button, a) svg { display: block; flex: none; }
+#zs-bar#zs-bar.zs-refined #zs-switch { max-width: 135px; background: var(--zs-pill); border-color: var(--zs-line); color: var(--zs-text); }
+#zs-bar#zs-bar.zs-refined #zs-more,
+#zs-bar#zs-bar.zs-refined.zs-minimized #zs-minimize { width: 30px; padding: 0; }
+#zs-bar#zs-bar.zs-refined #zs-more svg { width: 18px; height: 18px; }
+#zs-bar#zs-bar.zs-refined #zs-newchat { color: var(--zs-accent); }
+#zs-bar#zs-bar.zs-refined #zs-action { color: var(--zs-text); background: var(--zs-pill); border-color: var(--zs-line); }
+#zs-bar#zs-bar.zs-refined #zs-action[data-kind="start"]:enabled { background: var(--zs-accent); color: var(--zs-ink); font-weight: 700; }
+#zs-bar#zs-bar.zs-refined #zs-action:is([data-kind="switchmode"], [data-kind="start-degraded"]) { color: var(--zs-warn); }
+#zs-bar#zs-bar.zs-refined #zs-stop { color: var(--zs-red); background: var(--zs-danger-bg); }
+#zs-bar#zs-bar.zs-refined #zs-stop[data-state="stopping"] { color: var(--zs-warn); background: var(--zs-pill); cursor: progress; }
+#zs-bar#zs-bar.zs-refined #zs-action:disabled { color: var(--zs-muted); cursor: not-allowed; opacity: .8; }
+#zs-bar#zs-bar.zs-refined :is(button:enabled, a, #zs-switch, #zs-newchat, #zs-more, #zs-minimize):hover,
+#zs-bar#zs-bar.zs-refined #zs-more[aria-expanded="true"] { color: var(--zs-text); background-color: var(--zs-pill-hover); }
+#zs-bar#zs-bar.zs-refined #zs-action[data-kind="start"]:enabled:hover { filter: brightness(1.07); }
+#zs-bar#zs-bar.zs-refined :is(button, a, .zs-status):focus-visible { outline: 2px solid var(--zs-accent); outline-offset: 1px; }
+
+/* A single labelled overflow replaces the row of competing icon buttons. */
+#zs-bar#zs-bar.zs-refined #zs-more-panel {
+  position: fixed;
+  inset: auto;
+  z-index: 2;
+  width: min(214px, calc(100vw - 16px));
+  height: auto;
+  padding: 6px;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--zs-line);
+  border-radius: 13px;
+  background: var(--zs-surface);
+  box-shadow: 0 8px 24px var(--zs-shadow), inset 0 1px #ffffff0c;
+  color: var(--zs-text);
+  font: inherit;
+}
+#zs-bar#zs-bar.zs-refined #zs-more-panel :is(button, a) {
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 33px;
+  color: var(--zs-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+#zs-bar.zs-refined #zs-more-panel svg { width: 15px; height: 15px; color: var(--zs-muted); }
+#zs-bar.zs-refined .zs-rule { margin: 4px 8px; height: 1px; background: var(--zs-line); }
+#zs-bar.zs-refined :is(.zs-audio-state, .zs-external) { margin-left: auto; color: var(--zs-muted); font-size: 11px; }
+#zs-bar.zs-refined #zs-sound[aria-pressed="true"] .zs-audio-state { color: var(--zs-accent); }
+#zs-bar.zs-refined .zs-version { display: block; padding: 6px 10px 4px; color: var(--zs-muted); font-size: 10px; }
+
+/* Switch to a second row only when the status would otherwise be lost. */
+@container zs-tools (max-width: 565px) {
+  #zs-bar.zs-refined .zs-row { gap: 9px; }
+  #zs-bar.zs-refined #zs-newchat span { display: none; }
+  #zs-bar#zs-bar.zs-refined #zs-newchat { width: 30px; padding: 0; }
+  #zs-bar#zs-bar.zs-refined #zs-switch { max-width: 110px; }
+}
+@container zs-tools (max-width: 485px) {
+  #zs-bar.zs-refined #zs-brand, #zs-bar.zs-refined .zs-status::before { display: none; }
+  #zs-bar.zs-refined .zs-row { gap: 11px; }
+}
+@container zs-tools (max-width: 404px) {
+  #zs-bar.zs-refined .zs-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+  #zs-bar.zs-refined .zs-controls { grid-column: 1 / -1; margin-left: 0; }
+  #zs-bar.zs-refined .zs-status { min-height: 24px; }
+  #zs-bar#zs-bar.zs-refined #zs-more { margin-left: auto; flex: none; }
+  #zs-bar#zs-bar.zs-refined #zs-switch { flex: 0 1 110px; }
+  #zs-bar#zs-bar.zs-refined :is(#zs-action, #zs-stop) { display: block; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+  #zs-bar#zs-bar.zs-refined #zs-newchat { flex: none; }
+}
+@container zs-tools (max-width: 232px) {
+  #zs-bar.zs-refined .zs-controls { flex-wrap: wrap; }
+  #zs-bar#zs-bar.zs-refined #zs-switch { flex: 1 1 56px; }
+  #zs-bar#zs-bar.zs-refined :is(#zs-action, #zs-stop) { max-width: 100%; }
+}
+#zs-bar#zs-bar.zs-refined.zs-minimized {
+  width: max-content !important;
+  min-height: 36px;
+  max-width: none;
+  padding: 3px 5px 3px 7px;
+  border-radius: 11px;
+}
+#zs-bar.zs-refined.zs-minimized .zs-shell { width: auto; container-type: normal; }
+#zs-bar.zs-refined.zs-minimized .zs-row { gap: 4px; }
+#zs-bar.zs-refined.zs-minimized :is(#zs-brand, .zs-status),
+#zs-bar.zs-refined.zs-minimized .zs-controls > :not(#zs-minimize, #zs-action[data-kind="start"], #zs-action[data-kind="newchat"], #zs-stop) { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #zs-bar#zs-bar.zs-refined *, #zs-bar#zs-bar.zs-refined *::before { animation: none !important; transition: none !important; }
+}
+
+/* Doomsday • Stormgate
+   A passive cinematic slot uses only spare width, not an extra control row.
+   The image remains stationary; only two tiny, local layers move. */
+#zs-bar.zs-refined :is(.zs-doom-vista, .zs-live-indicator) { display: none; }
+html:not([data-zs-theme="classic"]) #zs-bar#zs-bar.zs-refined {
+  --zs-forge: #0b1716;
+  --zs-plate: #1b3030;
+  --zs-seam: #56766d;
+  --zs-filigree: #7cbfac59;
+  --zs-cast: #060c0d;
+  --zs-mark: linear-gradient(180deg, #fbfffe 15%, #c9dbd5 52%, #8ea89e 57%, #e0f3e7 93%);
+  --zs-bloom: #3cda821a;
+  --zs-visor: linear-gradient(125deg,#325048,#162720 62%,#141d1c);
+  --zs-vista-veil: #07161370;
+  background:
+    radial-gradient(ellipse 230px 80px at 8% -65%, var(--zs-filigree), transparent 85%) padding-box,
+    radial-gradient(ellipse 45% 60% at 65% 120%, var(--zs-bloom), transparent) padding-box,
+    repeating-linear-gradient(119deg,#ffffff02 0 1px,transparent 1px 4px) padding-box,
+    linear-gradient(168deg,var(--zs-plate),var(--zs-forge) 35%,var(--zs-cast) 76%,var(--zs-forge)) padding-box,
+    linear-gradient(115deg,var(--zs-seam),var(--zs-silver) 8%,var(--zs-line) 22%,var(--zs-glow) 48%,var(--zs-line) 72%,var(--zs-seam)) border-box;
+  border-color: transparent;
+  box-shadow: inset 0 1px #ffffff0d, inset 0 -1px #0003, 0 4px 14px var(--zs-shadow);
+}
+html.zs-light:not([data-zs-theme="classic"]) #zs-bar#zs-bar.zs-refined {
+  --zs-forge: #e4f1ea;
+  --zs-plate: #d1e5dc;
+  --zs-seam: #82a698;
+  --zs-filigree: #ffffffaa;
+  --zs-cast: #f6f9f8;
+  --zs-mark: linear-gradient(180deg,#0a241d,#38604b 56%,#0a241d 82%);
+  --zs-bloom: #6ae79e2e;
+  --zs-visor: linear-gradient(125deg,#f8ffff,#c1e1d4);
+  --zs-vista-veil: #93cab224;
+}
+html:not([data-zs-theme="classic"]) #zs-bar.zs-refined .zs-logo-badge {
+  border-color: var(--zs-seam);
+  background: var(--zs-visor);
+  box-shadow: inset 0 1px #ffffff36,inset 0 -1px #0003,0 0 12px var(--zs-bloom);
+}
+html:not([data-zs-theme="classic"]) #zs-bar.zs-refined #zs-brand {
+  font-weight: 780;
+  background: var(--zs-mark);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+html:not([data-zs-theme="classic"]) #zs-bar#zs-bar.zs-refined #zs-switch:not(:hover),
+html:not([data-zs-theme="classic"]) #zs-bar#zs-bar.zs-refined #zs-more-panel {
+  background: linear-gradient(135deg,var(--zs-plate),var(--zs-forge) 65%,var(--zs-cast));
+  border-color: var(--zs-seam);
+}
+html:not([data-zs-theme="classic"]) #zs-bar#zs-bar.zs-refined #zs-switch { box-shadow: inset 0 1px #ffffff14; }
+html:not([data-zs-theme="classic"]) #zs-bar#zs-bar.zs-refined #zs-action[data-kind="start"]:enabled {
+  background: linear-gradient(160deg, var(--zs-accent) 28%, var(--zs-glow));
+  box-shadow: inset 0 1px #ffffff38,0 0 10px var(--zs-bloom);
+}
+/* Never imply a live agent on standby, during reconnect or while offline.
+   Keep the controller's complete status text in the accessibility tree. */
+html:not([data-zs-theme="classic"]) #zs-bar.zs-refined.tone-active #zs-dot.on + .zs-live-indicator {
+  display: inline;
+  pointer-events: none;
+  flex: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  line-height: 1;
+  color: var(--zs-ok);
+}
+html:not([data-zs-theme="classic"]) #zs-bar.zs-refined.tone-active #zs-dot.on ~ #zs-state .zs-state-txt > b.zs-agent-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+html:not([data-zs-theme="classic"]) #zs-bar.zs-refined:not(.zs-minimized) .zs-doom-vista {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 42px;
+  margin: -6px auto;
+  max-width: 388px;
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg,transparent,black 17%,black 87%,transparent);
+  -webkit-mask-image: linear-gradient(90deg,transparent,black 17%,black 87%,transparent);
+  background:
+    linear-gradient(100deg,var(--zs-vista-veil),transparent 67%) center/cover no-repeat,
+    var(--zs-doom-art, none) center 8% / 388px auto no-repeat,
+    radial-gradient(ellipse 30% 170% at 63% 85%, #829f90 0%,#266345 24%,#183130 56%,transparent 96%),
+    linear-gradient(160deg,#35545b,#071414 39%,#1a4143 73%,#142322);
+}
+#zs-bar.zs-refined .zs-doom-vista::before,
+#zs-bar.zs-refined .zs-storm-trace {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+#zs-bar.zs-refined .zs-doom-vista::before {
+  content: "";
+  opacity: .47;
+  background:
+    radial-gradient(ellipse 24% 70% at 22% 98%,#39fb9ca6,transparent),
+    radial-gradient(ellipse 20% 120% at 45% 5%,#cee8ffa1,transparent),
+    radial-gradient(ellipse 20% 45% at 77% 95%,#55ffb899,transparent);
+}
+#zs-bar.zs-refined .zs-storm-trace { color: #c9fff0; opacity: .32; }
+#zs-bar.zs-refined .zs-doom-vista::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#5df3bdc7 24%,#e0fff6 42%,#46df9655 65%,transparent);
+}
+@container zs-tools (min-width: 566px) {
+  html:not([data-zs-theme="classic"]) #zs-bar.zs-refined:not(.zs-minimized) .zs-controls { margin-left: 0; }
+}
+@container zs-tools (max-width: 565px) {
+  html:not([data-zs-theme="classic"]) #zs-bar.zs-refined:not(.zs-minimized) .zs-doom-vista { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not([data-zs-theme="classic"]) #zs-bar.zs-refined:not(.zs-minimized, .zs-ambient-paused) .zs-doom-vista::before {
+    animation: zsDoomCloud 9s ease-in-out infinite alternate;
+  }
+  html:not([data-zs-theme="classic"]) #zs-bar.zs-refined:not(.zs-minimized, .zs-ambient-paused) .zs-storm-trace {
+    animation: zsDoomCharge 7.8s ease-in-out infinite;
+  }
+}
+@keyframes zsDoomCloud {
+  from { opacity: .35; transform: translateX(-12%); }
+  to { opacity: .8; transform: translateX(8%); }
+}
+@keyframes zsDoomCharge {
+  0%, 32%, 56%, 100% { opacity: .1; }
+  41% { opacity: .83; }
+  47% { opacity: .34; }
+  80% { opacity: .48; }
+}
+@media (forced-colors: active) {
+  html:not([data-zs-theme="classic"]) #zs-bar.zs-refined #zs-brand { color: CanvasText; }
+  html:not([data-zs-theme="classic"]) #zs-bar#zs-bar.zs-refined { border-color: CanvasText; }
+  html:not([data-zs-theme="classic"]) #zs-bar.zs-refined:not(.zs-minimized) .zs-doom-vista { display: none; }
+}
+
+/* The existing action stays anchored to the editor, even in the compact
+   bar. Never clone it: the controller owns all Start/Stop gating and labels. */
+#zs-bar#zs-bar.zs-refined #zs-action[data-kind="start"] {
+  padding-inline: 13px;
+  flex: none;
+  font-size: 12px;
+}
+#zs-bar#zs-bar.zs-refined.zs-minimized .zs-controls > #zs-action[data-kind="start"],
+#zs-bar#zs-bar.zs-refined.zs-minimized .zs-controls > #zs-stop:not([hidden]) {
+  min-height: 26px;
+  height: 26px;
+}
+#zs-bar#zs-bar.zs-refined #zs-find {
+  flex: none;
+  width: 30px;
+  padding: 0;
+}
+#zs-bar#zs-bar.zs-refined #zs-find[aria-expanded="true"] {
+  color: var(--zs-accent);
+  background: var(--zs-pill-hover);
+}
+#zs-bar#zs-bar.zs-refined #zs-find-panel {
+  position: fixed;
+  inset: auto;
+  width: min(392px, calc(100vw - 16px));
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--zs-seam, var(--zs-line));
+  background: linear-gradient(130deg, var(--zs-surface-2), var(--zs-surface) 58%);
+  color: var(--zs-text);
+  border-radius: 15px;
+  box-shadow: 0 18px 35px #0004;
+  font: 500 12px/1.45 "ZS Inter", "Segoe UI", sans-serif;
+  padding: 13px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  z-index: 3;
+  text-align: left;
+  pointer-events: auto;
+}
+#zs-bar.zs-refined #zs-game-name:not([hidden]) {
+  min-width: 0;
+  max-width: 120px;
+  padding: 3px 7px;
+  flex: 0 1 auto;
+  background: var(--zs-pill);
+  border: 1px solid var(--zs-line);
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--zs-silver);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#zs-bar.zs-refined #zs-quiet { color: var(--zs-ok); font-size: 11.5px; }
+#zs-bar.zs-refined.tone-active .zs-status:has(#zs-quiet:not([hidden])) #zs-state,
+#zs-bar.zs-refined:not(.tone-active) #zs-quiet { display: none; }
+@container zs-tools (max-width: 660px) {
+  #zs-bar.zs-refined #zs-game-name:not([hidden]) { display: none; }
+  #zs-bar.zs-refined #zs-newchat span { display: none; }
+  #zs-bar#zs-bar.zs-refined #zs-newchat { width: 30px; padding: 0; }
+}
+@container zs-tools (max-width: 520px) {
+  #zs-bar.zs-refined #zs-brand, #zs-bar.zs-refined .zs-status::before { display: none; }
+  #zs-bar#zs-bar.zs-refined #zs-switch { max-width: 100px; }
+}
+@container zs-tools (max-width: 330px) {
+  #zs-bar.zs-refined .zs-controls { gap: 3px; flex-wrap: wrap; }
+  #zs-bar#zs-bar.zs-refined #zs-switch { flex: 1 1 46px; }
+  #zs-bar#zs-bar.zs-refined #zs-action[data-kind="start"] { padding-inline: 8px; }
+}

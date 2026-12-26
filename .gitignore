@@ -1,0 +1,33 @@
+# Local-only folders
+Compressed/
+Deprecated/
+ExtensionPresentation/
+presentation/
+docs/
+
+# Zip files
+*.zip
+
+# Local dev / diagnostic tools & user app state
+probe.py
+.env
+app_settings.json
+chat_config.json
+auth_profile.json
+provider_storage.json
+webview_profile/
+.update_tmp/
+audiolab/
+logs/
+devtools/
+runtime/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+
+# Drive download and extraction scratch
+.scratch/
+google_drive/

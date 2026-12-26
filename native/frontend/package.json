@@ -1,0 +1,21 @@
+{
+  "name": "zeroscript-native-ui",
+  "version": "1.9.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../build-original-ui.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "react": "^19",
+    "react-dom": "^19",
+    "motion": "^12"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vite": "^7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}
