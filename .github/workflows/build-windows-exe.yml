@@ -2,10 +2,6 @@ name: Build Patched ZeroScript Windows EXE
 
 on:
   workflow_dispatch:
-  # Temporary Arena-branch trigger; removed after the artifact is retrieved.
-  push:
-    branches:
-      - arena/7261eedf-solid-octo-bassoonfyfyf
 
 permissions:
   contents: read
